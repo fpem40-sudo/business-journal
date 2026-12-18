@@ -218,13 +218,13 @@ input[type=checkbox]:checked::after{content:"";width:7px;height:12px;border:soli
 .cpr input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .tgr span{color:#2b2520!important;border:2px solid transparent}
 .tgr input:checked+span{border-color:var(--ink)!important;font-weight:600}
-.nrow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px minmax(0,1fr);gap:8px;margin:12px 0}.nrow .nb{width:100%}
+.nrow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;margin:12px 0}.nsrch{margin:12px 0;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;background:var(--soft);border-radius:6px}.nsrch b{color:var(--ink);margin-left:4px}.nrow .nb{width:100%}
 .nh{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-weight:700;font-size:14px}
 .nh i{font-style:normal;width:22px;height:22px;border-radius:3px;background:var(--acc);color:var(--on);font-size:12px;display:grid;place-items:center}
 .nh small{color:var(--muted);font-weight:400}
 .bd.ncat{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
 .nsec{--k:#cfe3f5;--kt:#2f5878;margin-top:14px}.nsec.learn{--k:#f6e2a4;--kt:#77560c}.nsec.apply{--k:#cbe8d3;--kt:#2c6640}
-.nsec .nh{margin:0 0 6px}.nsec .nh i{border-radius:50%;background:var(--k);color:var(--kt);font-weight:800}
+.nsec .nh{margin:0;width:100%;border:0;background:none;padding:4px 0;font:inherit;font-weight:700;font-size:14px;color:inherit;cursor:pointer;text-align:left}.nsec.open .nh{margin-bottom:6px}.nsec .nchev{margin-left:auto;width:18px;height:18px;color:var(--muted);transition:transform .2s}.nsec.open .nchev{transform:rotate(180deg)}.nsec:not(.open) .pre{display:none}.nsec .pre{max-height:240px;overflow-y:auto;overscroll-behavior:contain}.nsec.nfade .pre{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.nmore{display:none;margin:6px 0 0;text-align:center;font-size:12px;color:var(--muted)}.nsec.open.nscr .nmore{display:block}.nsec .nh i{border-radius:50%;background:var(--k);color:var(--kt);font-weight:800}
 .nsec .pre{margin:0;padding-left:10px;border-left:3px solid var(--k)}
 .nsec.apply{background:#eef8f1;border-radius:8px;padding:12px;margin-left:-12px;margin-right:-12px}.nsec.apply .pre{border-left:0;padding-left:13px;color:#1f3d29}.nsec.apply .nh{color:#2c6640}
 .ncard .ch{gap:8px}
@@ -518,7 +518,7 @@ const radios=(name,opts,val,cls='seg')=>`<div class="${cls}">${opts.map(([v,l])=
 const tsel=(id,v,name='',empty='')=>`<label class="tbox${name?' w':''}"><span data-tl="${id}">${v?esc(v):`<span class="ph">${empty}</span>`}</span><input type="time" id="${id}" ${name?`name="${name}"`:''} value="${esc(v||'')}" data-empty="${empty}" aria-label="시간"></label>`;
 const tval=id=>$('#'+id)?.value||nowHM();
 function ring(n,t){const r=34,c=2*Math.PI*r,p=t?n/t:0;return`<svg class="ring" viewBox="0 0 80 80" aria-label="${n}/${t} 완료"><circle cx="40" cy="40" r="${r}" class="rt"/><circle cx="40" cy="40" r="${r}" class="rf" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="47" text-anchor="middle"><tspan class="rn">${n}</tspan><tspan class="rd">/${t}</tspan></text></svg>`}
-const autoH=t=>{t.rows=1;t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,46)+'px'};
+const TA_MAX=226;const autoH=t=>{t.rows=1;t.style.height='auto';const h=Math.max(t.scrollHeight+2,46);t.style.height=Math.min(h,TA_MAX)+'px';t.style.overflowY=h>TA_MAX?'auto':'hidden'};
 const grow=el=>el.querySelectorAll('textarea').forEach(autoH);
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>grow(document),150)});
 
@@ -535,9 +535,12 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyThem
 
 /* ---------- state ---------- */
 const VIEWS=['today','review','month','customers','notes'];
+const NOPEN={};
+const nMore=e=>{if(!e)return;const sec=e.closest('.nsec');const more=e.scrollHeight-e.clientHeight-e.scrollTop>4;sec.classList.toggle('nfade',more);sec.classList.toggle('nscr',e.scrollHeight>e.clientHeight+4)};
+document.addEventListener('scroll',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('pre')&&t.closest('.nsec'))nMore(t)},true);
 const st={view:VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today',day:todayK(),wk:weekStart(todayK()),rev:'week',rmon:ym(todayK()),mon:ym(todayK()),sel:todayK(),tagF:'all',ie:null,
  cust:null,cq:'',cf:{m:'',ch:'',g:'',a:''},sort:'recent',panel:'',addCust:false,pform:null,mform:null,
- nq:'',nmon:ym(todayK()),nall:false,ncat:'',nform:null,modal:'',thOpen:false,tgC:2,bk:false,evm:null};
+ nq:'',nmon:ym(todayK()),ncat:'',nform:null,modal:'',thOpen:false,tgC:2,bk:false,evm:null};
 
 const prog=k=>{const items=cfg().items,c=(S.days[k]||{}).checks||{};return[items.filter(i=>c[i.id]).length,items.length]};
 const dayDoc=k=>{const o=S.days[k]?copy(S.days[k]):{id:k};o.id=k;o.checks=o.checks||{};o.intake=o.intake||[];return o};
@@ -725,21 +728,25 @@ ${memos.length?memos.filter(x=>!(me&&x.id===me.id)).map(x=>`<div class="hi hv"><
 <button class="btn d w" data-act="cDel">${ic('trash')} 고객 삭제</button></div></div>`;
 }
 
-V.notes=()=>{
-  const[y,m]=st.nmon.split('-').map(Number);
-  const scope=Object.values(S.notes).filter(n=>st.nall||(n.date||'').startsWith(st.nmon));
+const nHit=(n,q)=>[n.title,n.see,n.learn,n.apply].join(' ').toLowerCase().includes(q);
+function nBar(){
+  const[y,m]=st.nmon.split('-').map(Number),q=st.nq.trim().toLowerCase();
+  const scope=Object.values(S.notes).filter(n=>q?nHit(n,q):(n.date||'').startsWith(st.nmon));
   const cnt=c=>scope.filter(n=>!c||n.cat===c).length;
+  return`${q?`<p class="nsrch">전체 기간에서 찾은 노트 <b>${scope.length}개</b></p>`:`<div class="nrow"><button class="nb" data-act="nMon" data-n="-1" aria-label="이전 달">${ic('l')}</button><button class="btn o" data-act="nMonOnly" aria-label="이번 달로 이동">${y}년 ${m}월</button><button class="nb" data-act="nMon" data-n="1" aria-label="다음 달">${ic('r')}</button></div>`}
+<div class="catrow mb">${[['','전체'],...CATS.map(c=>[c,c])].map(([v,l])=>`<button class="cp" data-act="nCat" data-v="${v}" aria-pressed="${st.ncat===v}">${l}<small>${cnt(v)}</small></button>`).join('')}</div>`;
+}
+V.notes=()=>{
   return`<div class="vh"><div><h1>본깨적</h1><p>본 것 · 깨달은 것 · 적용할 것</p></div>${st.nform?'':`<button class="btn p sm" data-act="nNew">${ic('plus')} 노트 추가</button>`}</div>
 ${st.nform?`<button type="button" class="back" data-act="nCancel">${ic('l')} 뒤로가기</button>${noteForm()}`:`<label class="sch mb">${ic('search')}<input type="search" id="nq" placeholder="제목·내용으로 검색" value="${esc(st.nq)}" aria-label="노트 검색"></label>
-<div class="nrow"><button class="nb" data-act="nMon" data-n="-1" aria-label="이전 달" ${st.nall?'disabled':''}>${ic('l')}</button><button class="btn o" data-act="nMonOnly">${st.nall?'이번 달만 보기':`${y}년 ${m}월`}</button><button class="nb" data-act="nMon" data-n="1" aria-label="다음 달" ${st.nall?'disabled':''}>${ic('r')}</button><button class="btn ${st.nall?'p':'o'}" data-act="nAll">전체 보기</button></div>
-<div class="catrow mb">${[['','전체'],...CATS.map(c=>[c,c])].map(([v,l])=>`<button class="cp" data-act="nCat" data-v="${v}" aria-pressed="${st.ncat===v}">${l}<small>${cnt(v)}</small></button>`).join('')}</div>
+<div id="nbar">${nBar()}</div>
 <div id="nlist">${noteList()}</div>`}`;
 };
 function noteList(){
   const q=st.nq.trim().toLowerCase();
-  const list=Object.values(S.notes).filter(n=>(st.nall||(n.date||'').startsWith(st.nmon))&&(!st.ncat||n.cat===st.ncat)&&(!q||[n.title,n.see,n.learn,n.apply].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
-  if(!list.length){const[y,m]=st.nmon.split('-').map(Number);return`<div class="emptybox">${ic('note')}<p>${Object.keys(S.notes).length&&!st.nall&&!q&&!st.ncat?`${y}년 ${m}월에는 노트가 없어요.`:Object.keys(S.notes).length?'조건에 맞는 노트가 없어요.':'아직 노트가 없어요.<br>책이나 강의를 보고 첫 본깨적을 남겨 보세요.'}</p></div>`}
-  return list.map(n=>`<article class="card ncard"><h3 class="ch">${n.cat?`<span class="bd ncat">${esc(n.cat)}</span>`:''}<b>${esc(n.title||'제목 없음')}</b><button class="ib" data-act="nEdit" data-id="${esc(n.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="nDelL" data-id="${esc(n.id)}" aria-label="삭제">${ic('trash')}</button></h3><div class="cb"><p class="meta" style="margin:0">${longDate(n.date)}</p>${[['see','본','본 것'],['learn','깨','깨달은 것'],['apply','적','적용할 것']].filter(f=>n[f[0]]).map(([f,i,l])=>`<div class="nsec ${f}"><div class="nh"><i>${i}</i>${l}</div><p class="pre">${esc(n[f])}</p></div>`).join('')}</div></article>`).join('');
+  const list=Object.values(S.notes).filter(n=>(q?nHit(n,q):(n.date||'').startsWith(st.nmon))&&(!st.ncat||n.cat===st.ncat)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+  if(!list.length){const[y,m]=st.nmon.split('-').map(Number);return`<div class="emptybox">${ic('note')}<p>${Object.keys(S.notes).length&&!q&&!st.ncat?`${y}년 ${m}월에는 노트가 없어요.`:Object.keys(S.notes).length?'조건에 맞는 노트가 없어요.':'아직 노트가 없어요.<br>책이나 강의를 보고 첫 본깨적을 남겨 보세요.'}</p></div>`}
+  return list.map(n=>`<article class="card ncard"><h3 class="ch">${n.cat?`<span class="bd ncat">${esc(n.cat)}</span>`:''}<b>${esc(n.title||'제목 없음')}</b><button class="ib" data-act="nEdit" data-id="${esc(n.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="nDelL" data-id="${esc(n.id)}" aria-label="삭제">${ic('trash')}</button></h3><div class="cb"><p class="meta" style="margin:0">${longDate(n.date)}</p>${[['see','본','본 것'],['learn','깨','깨달은 것'],['apply','적','적용할 것']].filter(f=>n[f[0]]).map(([f,i,l])=>{const k=n.id+'|'+f,op=k in NOPEN?NOPEN[k]:f!=='see'; return`<div class="nsec ${f}${op?' open':''}"><button type="button" class="nh" data-act="nTog" data-k="${esc(k)}" aria-expanded="${op}"><i>${i}</i>${l}${ic('down','i nchev')}</button><p class="pre">${esc(n[f])}</p><p class="nmore">↕ 위아래로 스크롤해서 더 보기</p></div>`}).join('')}</div></article>`).join('');
 }
 function noteForm(){
   const n=st.nform.id?S.notes[st.nform.id]:null;
@@ -908,8 +915,8 @@ const A={
  nDelL:async b=>{const n=S.notes[b.dataset.id];if(!n)return;if(!await ask('이 노트를 지울까요?'))return;toTrash('note',n,n.title||'제목 없는 노트');commit('notes',n.id,null);render()},
  nDel:async()=>{const n=S.notes[st.nform?.id];if(!n)return;if(!await ask('이 노트를 지울까요?'))return;toTrash('note',n,n.title||'제목 없는 노트');commit('notes',n.id,null);st.nform=null;render()},
  nMon:b=>{st.nmon=shiftM(st.nmon,+b.dataset.n);render()},
- nMonOnly:()=>{if(st.nall){st.nall=false;st.nmon=ym(todayK())}render()},
- nAll:()=>{st.nall=!st.nall;render()},
+ nTog:b=>{const sec=b.closest('.nsec'),o=!sec.classList.contains('open');sec.classList.toggle('open',o);b.setAttribute('aria-expanded',o);NOPEN[b.dataset.k]=o;nMore(sec.querySelector('.pre'))},
+ nMonOnly:()=>{st.nmon=ym(todayK());render()},
  nCat:b=>{st.ncat=b.dataset.v;render()},
  thToggle:()=>{st.thOpen=!st.thOpen;renderModal()},
  theme:b=>saveCfg({theme:b.dataset.v,chk:''}),
@@ -967,7 +974,7 @@ document.addEventListener('input',e=>{
   if(t.tagName==='TEXTAREA')autoH(t);
   if(t.dataset.f){const[col,id,f]=t.dataset.f.split('|');const o=S[col][id]?copy(S[col][id]):{id};if(col==='days'){o.checks=o.checks||{};o.intake=o.intake||[]}o[f]=t.value;commit(col,id,o,700)}
   if(t.id==='cq'){st.cq=t.value;$('#clist').innerHTML=custList();const cc=$('#ccount');if(cc)cc.textContent=cntText()}
-  if(t.id==='nq'){st.nq=t.value;$('#nlist').innerHTML=noteList()}
+  if(t.id==='nq'){st.nq=t.value;$('#nbar').innerHTML=nBar();$('#nlist').innerHTML=noteList()}
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='cContact'){const c=getCust();if(c){c.contact=e.target.value||'';commit('customers',c.id,c);const x=$('[data-act=cpClear]');if(x)x.hidden=!c.contact}return}
@@ -1006,7 +1013,7 @@ function doSubmit(f,fd){const g=k=>String(fd.get(k)??'').trim();
     c.memos=(c.memos||[]).filter(y=>y.id!==x.id).concat(x);commit('customers',c.id,c);st.mform=null;render()}
   if(f.id==='nForm'){const old=st.nform.id?S.notes[st.nform.id]:null;
     const n={...(old||{}),id:old?.id||uid(),created:old?.created||Date.now(),cat:g('cat')||'책',title:g('title'),date:g('date')||todayK(),see:String(fd.get('see')||''),learn:String(fd.get('learn')||''),apply:String(fd.get('apply')||'')};
-    commit('notes',n.id,n);st.nform=null;if(!st.nall)st.nmon=ym(n.date);toast('노트를 저장했어요.');render()}
+    commit('notes',n.id,n);st.nform=null;st.nmon=ym(n.date);toast('노트를 저장했어요.');render()}
   if(f.id==='evForm'){
     const m=st.evm,e0=m.id?S.events[m.id]:null,rep=e0&&e0.repeat&&e0.repeat!=='none',scope=g('scope')||'all';
     const o={title:g('title')||'제목 없음',date:g('date')||m.date,start:g('start'),end:g('end'),repeat:g('repeat')||'none',until:g('until'),wdays:fd.getAll('wdays').map(Number),mday:+g('mday')||0,tag:g('tag'),memo:String(fd.get('memo')||'')};
@@ -1024,7 +1031,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='bdc6156820';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='88999441c9';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>
