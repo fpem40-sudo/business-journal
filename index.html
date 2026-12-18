@@ -602,11 +602,12 @@ ${intake.map(x=>st.ie===x.id?`<div class="ed row">${tsel('ieT',x.t)}<input type=
 <button class="btn w" data-act="inAdd">${ic('plus')} 섭취 기록 추가</button></div></section></div></div>`;
 };
 function careCard(t){
-  const end=addD(t,7),md=x=>`${+x.slice(5,7)}월 ${+x.slice(8)}일`,rows=[];
+  const end=addD(t,3),md=x=>`${+x.slice(5,7)}월 ${+x.slice(8)}일`,rows=[];
   Object.values(S.customers).forEach(c=>{
     if(isDate(c.contact)&&c.contact<=t){const n=Math.round((pd(t)-pd(c.contact))/864e5);rows.push({k:'0'+c.contact,c,txt:n?`연락 필요 · ${n}일 지남`:'연락 필요',done:true})}
     else if(c.doneAt===t)rows.push({k:'2',c,txt:'연락 완료',ok:true});
-    const a=cInfo(c).auto;if(a&&a>=t&&a<=end)rows.push({k:'1'+a,c,txt:a===t?'오늘 오토십 결제':`오토십 결제 ${md(a)}`});
+    const aa=activeAuto(c.purchases||[]);if(aa&&aa.date===t&&(c.purchases||[]).some(x=>x.date<t&&x.autoship))rows.push({k:'1'+t,c,txt:'오토십 갱신일'});
+    const a=cInfo(c).auto;if(a&&a>t&&a<=end){const n=Math.round((pd(a)-pd(t))/864e5);rows.push({k:'1'+a,c,txt:n?`오토십 갱신일 ${n}일 전`:'오토십 갱신일'})}
   });
   rows.sort((a,b)=>a.k.localeCompare(b.k));const left=rows.filter(r=>!r.ok).length;
   return`<section class="card"><h3 class="ch">챙길 고객<span class="pill r">${left}명</span></h3><div class="cb">${rows.length?rows.map(r=>`<div class="ev${r.ok?' okrow':''}"><span class="bar" style="background:${r.ok?'var(--line)':'var(--acc)'}"></span><button class="tl" data-act="cGo" data-id="${esc(r.c.id)}"><b>${esc(r.c.name)}</b><small>${r.txt}</small></button>${r.done?`<button class="ckb" data-act="cDone" data-id="${esc(r.c.id)}" aria-label="${esc(r.c.name)} 연락 완료 체크"></button>`:r.ok?`<button class="ckb on" data-act="cUndo" data-id="${esc(r.c.id)}" aria-label="${esc(r.c.name)} 연락 완료 취소">${ic('check')}</button>`:''}</div>`).join(''):'<p class="empty">오늘 챙길 고객이 없어요.</p>'}</div></section>`;
@@ -1022,7 +1023,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='c0021113a1';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='87fdcbb1ea';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>
