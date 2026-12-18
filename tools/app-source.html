@@ -7,6 +7,7 @@
 <title>Business Journal</title>
 <meta name="claude:search" content="네트워크마케팅 사업자를 위한 개인 사업 다이어리 앱. 데일리 체크리스트와 몸상태·제품 섭취 기록, 주간 점검과 월 결산, 일정 달력, 고객·구매·오토십 관리, 본깨적(본 것·깨달은 것·적용할 것) 강의·독서 노트를 한곳에 기록한다. 크림과 브라운 톤의 모바일 앱 화면에 하단 탭 다섯 개가 있고 테마 색을 바꿀 수 있다. 플래너, 저널, 간단한 고객관리(CRM)와 비슷하다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/nanum-square@0.2.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
 <style>
 :root{--bg:#f3eee6;--card:#fbf9f5;--head:#e7ddcc;--soft:#ede4d7;--line:#ddd0bd;--ink:#2e2a26;--muted:#8a7f72;--acc:#7a5c43;--acct:#7a5c43;--on:#fff;--accs:#e6dbc9;--chk:#7a5c43;--red:#b4524a;--blue:#5f7591;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -18,9 +19,9 @@ button:disabled{opacity:.35;cursor:default}
 [hidden]{display:none!important}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .top{position:sticky;top:0;z-index:20;background:var(--head);display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) max(16px,calc((100% - 720px)/2)) 10px}
-.brand{font-size:17px;font-weight:700;letter-spacing:-.01em}
-.hg{margin-left:auto;color:var(--muted);font-size:13px;font-style:italic}
-.gear{width:44px;height:44px;border-radius:10px;background:color-mix(in srgb,var(--card) 65%,transparent);display:grid;place-items:center}
+.brand{font-family:'Montserrat','나눔스퀘어','NanumSquare',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.brandw{display:flex;flex-direction:column;line-height:1.15;margin-right:auto;min-width:0}.hg{color:color-mix(in srgb,var(--muted) 60%,var(--ink));font-size:12px;font-style:italic;letter-spacing:.02em;margin-bottom:3px}
+.gear{width:44px;height:44px;border-radius:10px;background:transparent;display:grid;place-items:center;margin-right:-10px}.gear:active{background:color-mix(in srgb,var(--card) 65%,transparent)}
 #banner{max-width:720px;margin:12px auto 0;padding:10px 14px;border-radius:6px;background:var(--accs);font-size:14px}
 main{max-width:720px;margin:0 auto;padding:16px}
 .loading{text-align:center;color:var(--muted);padding:80px 0}
@@ -289,8 +290,7 @@ main{max-width:1180px;padding:28px 32px}
 </head>
 <body>
 <header class="top">
-  <b class="brand">Business Journal</b>
-  <span class="hg">H Group official</span>
+  <div class="brandw"><span class="hg">H Group official</span><b class="brand">Business Journal</b></div>
   <button class="gear" data-act="settings" aria-label="설정"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <div id="banner" hidden></div>
