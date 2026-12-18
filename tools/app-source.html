@@ -99,7 +99,7 @@ input[type=checkbox]:checked::after{content:"";width:7px;height:12px;border:soli
 .row{display:flex;align-items:center;gap:10px;padding:8px 0}
 .tm{font-variant-numeric:tabular-nums;color:var(--muted);width:3.3em;flex:none;font-size:14px}
 .irow .tm{width:72px;text-align:center}
-.irow .grow{min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.irow{align-items:flex-start}.irow .tm{padding-top:8px}.irow .grow{min-width:0;font-size:14px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;line-height:1.5;padding-top:7px;cursor:pointer}.addrow,.ed{align-items:start}
 .addrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;margin:12px 0 10px}.addrow .tbox,.ed .tbox{min-width:0;width:72px;padding:0}
 .ed{grid-template-columns:72px minmax(0,1fr) auto!important}
 .tbox{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;min-width:5.6em;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:4px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}.tbox:focus-within{border-color:var(--acc)}.tbox.w{width:100%}.tbox .ph{color:var(--muted);font-weight:400}.tbox input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0;cursor:pointer}
@@ -295,6 +295,7 @@ main{max-width:1180px;padding:28px 32px}
 .sbar{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 0 14px}.sbar b{font-size:17px;font-weight:700}.sbk{position:absolute;left:-8px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}.sbk svg{width:24px;height:24px}
 .sbar+h4{margin-top:8px}.slead{font-size:22px;font-weight:700;line-height:1.45;margin:18px 0 26px}
 .scards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scard{display:flex;flex-direction:column;gap:14px;text-align:left;min-height:170px;padding:18px 16px;border-radius:16px;background:var(--soft);border:1.5px solid transparent;color:var(--muted)}.scard b{font-size:18px}.scard small{font-size:14px;line-height:1.6}.scard[aria-pressed=true]{color:var(--ink);border-color:var(--acc);background:var(--card)}
+.pprod{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -536,8 +537,8 @@ ${cfg().items.map(i=>`<label class="chk"><input type="checkbox" data-chk="${esc(
 </div><div><section class="card"><h3 class="ch">일정</h3><div class="cb">${evs.length?evs.map(e=>evRow(e,k)).join(''):'<p class="empty">일정이 아직 없어요.</p>'}<button class="btn w mt" data-act="evNew" data-d="${k}">${ic('plus')} 일정 추가</button></div></section>
 <section class="card"><h3 class="ch">몸상태</h3><div class="cb"><textarea rows="1" class="s" data-f="days|${k}|body" placeholder="컨디션, 수면, 운동 후 느낌">${esc(day.body||'')}</textarea></div></section>
 <section class="card"><h3 class="ch">제품 섭취${intake.length?`<span class="pill r">${intake.length}회</span>`:''}</h3><div class="cb">
-${intake.map(x=>st.ie===x.id?`<div class="ed row">${tsel('ieT',x.t)}<input type="text" id="ieX" value="${esc(x.text)}" aria-label="내용"><button class="btn p" data-act="ieSave" data-id="${esc(x.id)}">저장</button></div>`:`<div class="row irow"><span class="tm">${esc(x.t)}</span><span class="grow" data-act="ieEdit" data-id="${esc(x.id)}" title="${esc(x.text)}">${esc(x.text)}</span><button class="ib" data-act="ieEdit" data-id="${esc(x.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="ieDel" data-id="${esc(x.id)}" aria-label="삭제">${ic('trash')}</button></div>`).join('')}
-<div class="addrow">${tsel('inT',nowHM())}<input type="text" id="inX" placeholder="무엇을 먹었나요?" enterkeyhint="done" aria-label="섭취한 제품"></div>
+${intake.map(x=>st.ie===x.id?`<div class="ed row">${tsel('ieT',x.t)}<textarea rows="1" id="ieX" aria-label="내용">${esc(x.text)}</textarea><button class="btn p" data-act="ieSave" data-id="${esc(x.id)}">저장</button></div>`:`<div class="row irow"><span class="tm">${esc(x.t)}</span><span class="grow" data-act="ieEdit" data-id="${esc(x.id)}" title="${esc(x.text)}">${esc(x.text)}</span><button class="ib" data-act="ieEdit" data-id="${esc(x.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="ieDel" data-id="${esc(x.id)}" aria-label="삭제">${ic('trash')}</button></div>`).join('')}
+<div class="addrow">${tsel('inT',nowHM())}<textarea rows="1" id="inX" placeholder="무엇을 먹었나요?" aria-label="섭취한 제품"></textarea></div>
 <button class="btn w" data-act="inAdd">${ic('plus')} 섭취 기록 추가</button></div></section></div></div>`;
 };
 function careCard(t){
@@ -646,12 +647,12 @@ ${c.no?`<p class="meta cno">회원번호 <b style="color:var(--ink)">${esc(c.no)
 <div class="cols"><div><section class="card"><h3 class="ch">구매 내역<small class="cnt">${i.ps.length}건</small>${pf?'':'<button class="btn o sm r" data-act="pAdd">+ 구매 추가</button>'}</h3>
 ${pf?`<form class="cb pf" id="pForm"><b>${pe?'구매 기록 수정':'구매 기록 추가'}</b>
 <label class="lbl f" for="p-date">날짜</label><input type="date" id="p-date" name="date" value="${esc(pe?.date||todayK())}" required>
-<label class="lbl f" for="p-prod">제품</label><input type="text" id="p-prod" name="product" value="${esc(pe?.product||'')}" placeholder="예: 액티바이즈 3개, 리스토레이트 2개" required>
+<label class="lbl f" for="p-prod">제품</label><textarea rows="1" id="p-prod" name="product" placeholder="예: 액티바이즈 3개, 리스토레이트 2개" required>${esc(pe?.product||'')}</textarea>
 <span class="lbl f">구분</span>${radios('status',[['','구매'],['refund','환불'],['return','반품']],pe?.status||'')}
 <span class="lbl f">오토십</span>${radios('auto',[['','해당 없음'],['on','구독 중'],['off','해지']],pe?.autoCancel?'off':pe?.autoship?'on':'')}
 <p class="hint" id="pNext" ${pe?.autoship?'':'hidden'}>다음 오토십 <b style="color:var(--ink)">${add3M(pe?.date||todayK())}</b> (구매일 3개월 뒤)</p>
 <div class="crow mt"><button class="btn o grow" type="button" data-act="pCancel">취소</button><button class="btn p grow" type="submit">${pe?'수정 저장':'구매 저장'}</button></div></form>`:''}
-${i.ps.length?i.ps.filter(p=>!(pe&&p.id===pe.id)).map(p=>`<div class="hi hv"><div class="hrow"><p class="dl grow">${longDate(p.date)}${p.auto?' · 자동 추가':''}</p><button class="ib" data-act="pEdit" data-id="${esc(p.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="pDel" data-id="${esc(p.id)}" aria-label="삭제">${ic('trash')}</button></div><div class="badges"><b>${esc(p.product)}</b>${p.autoship&&i.auto===add3M(p.date)?`<span class="bd s">다음 오토십 ${shortDate(add3M(p.date))}</span>`:''}${p.status?`<span class="bd w">${p.status==='refund'?'환불':'반품'}</span>`:''}${p.autoCancel?'<span class="bd w">오토십 해지</span>':''}</div></div>`).join(''):pf?'':'<p class="cb empty">아직 구매 기록이 없어요.</p>'}</section>
+${i.ps.length?i.ps.filter(p=>!(pe&&p.id===pe.id)).map(p=>`<div class="hi hv"><div class="hrow"><p class="dl grow">${longDate(p.date)}${p.auto?' · 자동 추가':''}</p><button class="ib" data-act="pEdit" data-id="${esc(p.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="pDel" data-id="${esc(p.id)}" aria-label="삭제">${ic('trash')}</button></div><div class="badges"><b class="pprod">${esc(p.product)}</b>${p.autoship&&i.auto===add3M(p.date)?`<span class="bd s">다음 오토십 ${shortDate(add3M(p.date))}</span>`:''}${p.status?`<span class="bd w">${p.status==='refund'?'환불':'반품'}</span>`:''}${p.autoCancel?'<span class="bd w">오토십 해지</span>':''}</div></div>`).join(''):pf?'':'<p class="cb empty">아직 구매 기록이 없어요.</p>'}</section>
 <section class="card"><h3 class="ch">소통 기록${mf?'':'<button class="btn o sm r" data-act="mAdd">+ 기록 추가</button>'}</h3>
 <div class="cb cprow"><label for="cContact">연락 예정일</label><input type="date" id="cContact" value="${esc(c.contact||'')}"><button class="ib" data-act="cpClear" aria-label="연락 예정일 지우기"${c.contact?'':' hidden'}>${ic('x')}</button></div>
 ${mf?`<form class="cb pf" id="mForm"><b>${me?'소통 기록 수정':'소통 기록 추가'}</b>
@@ -927,8 +928,6 @@ document.addEventListener('change',async e=>{if(e.target.id!=='bkFileIn')return;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
 document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();e.target.click()}
-  if(e.key==='Enter'&&e.target.id==='inX'){e.preventDefault();A.inAdd()}
-  if(e.key==='Enter'&&e.target.id==='ieX'){e.preventDefault();$('[data-act=ieSave]')?.click()}
   if(e.key==='Enter'&&e.target.id==='tgName'){e.preventDefault();A.tgAdd()}
   if(e.key==='Escape'){if(!$('#cfm').hidden)return;if(!modal.hidden)closeModal()}
 });
