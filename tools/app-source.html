@@ -216,8 +216,9 @@ input[type=checkbox]:checked::after{content:"";width:7px;height:12px;border:soli
 .nh i{font-style:normal;width:22px;height:22px;border-radius:3px;background:var(--acc);color:var(--on);font-size:12px;display:grid;place-items:center}
 .nh small{color:var(--muted);font-weight:400}
 .bd.ncat{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
+.nitem{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer}.nitem .nit{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nitem .nit b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nitem .nit small{color:var(--muted);font-size:12px}.nitem .nchev{flex:none;color:var(--muted);width:18px;height:18px}#nlist .nitem{margin:0}
 .nsec{--k:#cfe3f5;--kt:#2f5878;margin-top:14px}.nsec.learn{--k:#f6e2a4;--kt:#77560c}.nsec.apply{--k:#cbe8d3;--kt:#2c6640}
-.nsec .nh{margin:0;width:100%;border:0;background:none;padding:4px 0;font:inherit;font-weight:700;font-size:14px;color:inherit;cursor:pointer;text-align:left}.nsec.open .nh{margin-bottom:6px}.nsec .nchev{margin-left:auto;width:18px;height:18px;color:var(--muted);transition:transform .2s}.nsec.open .nchev{transform:rotate(180deg)}.nsec:not(.open) .pre{display:none}.nsec .pre{max-height:240px;overflow-y:auto;overscroll-behavior:contain}.nsec.nfade .pre{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.nmore{display:none;margin:6px 0 0;text-align:center;font-size:12px;color:var(--muted)}.nsec.open.nscr .nmore{display:block}.nsec .nh i{border-radius:50%;background:var(--k);color:var(--kt);font-weight:800}
+.nsec .nh{margin:0;width:100%;border:0;background:none;padding:4px 0;font:inherit;font-weight:700;font-size:14px;color:inherit;cursor:pointer;text-align:left}.nsec.open .nh{margin-bottom:6px}.nsec .nchev{margin-left:auto;width:18px;height:18px;color:var(--muted);transition:transform .2s}.nsec.open .nchev{transform:rotate(180deg)}.nsec:not(.open) .pre{display:none}.nsec.see .pre{max-height:240px;overflow-y:auto;overscroll-behavior:contain}.nsec.nfade .pre{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.nmore{display:none;margin-left:auto;font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}.nsec.open.nscr .nmore+.nchev{margin-left:6px}.nsec.open.nscr .nmore{display:block}.nsec .nh i{border-radius:50%;background:var(--k);color:var(--kt);font-weight:800}
 .nsec .pre{margin:0;padding-left:10px;border-left:3px solid var(--k)}
 .nsec.apply{background:#eef8f1;border-radius:8px;padding:12px;margin-left:-12px;margin-right:-12px}.nsec.apply .pre{border-left:0;padding-left:13px;color:#1f3d29}.nsec.apply .nh{color:#2c6640}
 .ncard .ch{gap:8px}
@@ -282,7 +283,7 @@ main{max-width:1180px;padding:28px 32px}
 .trrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.trrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.trrow b{font-weight:600;font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trrow .grow{min-width:0}
 .gstep{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.gstep p{margin:4px 0 8px;color:var(--muted);font-size:14px}.gn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:700}
 .okrow b{color:var(--muted)}.okmark{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:13px;white-space:nowrap}.okmark svg{width:16px;height:16px}
-.cprow{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.cprow label{flex:none;font-weight:600;font-size:14px}.cprow input{flex:1;min-width:0}
+.cprow{display:flex;align-items:center;gap:12px;position:relative}.cprow::after{content:"";position:absolute;left:25%;right:25%;bottom:0;border-bottom:1px solid var(--line)}.cprow label{flex:none;font-weight:600;font-size:14px}.cprow input{flex:1;min-width:0}
 #toast{text-align:center;word-break:keep-all;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}.okmark{min-width:44px;justify-content:center}
 .ckb{flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:4px;background:var(--card);display:grid;place-items:center;padding:0;cursor:pointer;margin-right:4px}.ckb.on{background:var(--chk);border-color:var(--chk);color:#fff}.ckb svg{width:18px;height:18px;stroke-width:3}
 @media(max-width:959px){.tabs::after{content:'';position:absolute;left:0;right:0;top:100%;height:300px;background:var(--card)}}
@@ -658,9 +659,10 @@ function nBar(){
   return`${q?`<p class="nsrch">전체 기간에서 찾은 노트 <b>${scope.length}개</b></p>`:`<div class="nrow"><button class="nb" data-act="nMon" data-n="-1" aria-label="이전 달">${ic('l')}</button><button class="btn o" data-act="nMonOnly" aria-label="이번 달로 이동">${y}년 ${m}월</button><button class="nb" data-act="nMon" data-n="1" aria-label="다음 달">${ic('r')}</button></div>`}
 <div class="catrow mb">${[['','전체'],...CATS.map(c=>[c,c])].map(([v,l])=>`<button class="cp" data-act="nCat" data-v="${v}" aria-pressed="${st.ncat===v}">${l}<small>${cnt(v)}</small></button>`).join('')}</div>`;
 }
+const nv=()=>st.nview&&S.notes[st.nview]||null;
 V.notes=()=>{
-  return`<div class="vh"><div><h1>본깨적</h1><p>본 것 · 깨달은 것 · 적용할 것</p></div>${st.nform?'':`<button class="btn p sm" data-act="nNew">${ic('plus')} 노트 추가</button>`}</div>
-${st.nform?`<button type="button" class="back" data-act="nCancel">${ic('l')} 뒤로가기</button>${noteForm()}`:`<label class="sch mb">${ic('search')}<input type="search" id="nq" placeholder="제목·내용으로 검색" value="${esc(st.nq)}" aria-label="노트 검색"></label>
+  return`<div class="vh"><div><h1>본깨적</h1><p>본 것 · 깨달은 것 · 적용할 것</p></div>${st.nform||nv()?'':`<button class="btn p sm" data-act="nNew">${ic('plus')} 노트 추가</button>`}</div>
+${st.nform?`<button type="button" class="back" data-act="nCancel">${ic('l')} 뒤로가기</button>${noteForm()}`:nv()?noteDetail(nv()):`<label class="sch mb">${ic('search')}<input type="search" id="nq" placeholder="제목·내용으로 검색" value="${esc(st.nq)}" aria-label="노트 검색"></label>
 <div id="nbar">${nBar()}</div>
 <div id="nlist">${noteList()}</div>`}`;
 };
@@ -668,7 +670,10 @@ function noteList(){
   const q=st.nq.trim().toLowerCase();
   const list=Object.values(S.notes).filter(n=>(q?nHit(n,q):(n.date||'').startsWith(st.nmon))&&(!st.ncat||n.cat===st.ncat)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
   if(!list.length){const[y,m]=st.nmon.split('-').map(Number);return`<div class="emptybox">${ic('note')}<p>${Object.keys(S.notes).length&&!q&&!st.ncat?`${y}년 ${m}월에는 노트가 없어요.`:Object.keys(S.notes).length?'조건에 맞는 노트가 없어요.':'아직 노트가 없어요.<br>책이나 강의를 보고 첫 본깨적을 남겨 보세요.'}</p></div>`}
-  return list.map(n=>`<article class="card ncard"><h3 class="ch">${n.cat?`<span class="bd ncat">${esc(n.cat)}</span>`:''}<b>${esc(n.title||'제목 없음')}</b><button class="ib" data-act="nEdit" data-id="${esc(n.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="nDelL" data-id="${esc(n.id)}" aria-label="삭제">${ic('trash')}</button></h3><div class="cb"><p class="meta" style="margin:0">${longDate(n.date)}</p>${[['see','본','본 것'],['learn','깨','깨달은 것'],['apply','적','적용할 것']].filter(f=>n[f[0]]).map(([f,i,l])=>{const k=n.id+'|'+f,op=k in NOPEN?NOPEN[k]:f!=='see'; return`<div class="nsec ${f}${op?' open':''}"><button type="button" class="nh" data-act="nTog" data-k="${esc(k)}" aria-expanded="${op}"><i>${i}</i>${l}${ic('down','i nchev')}</button><p class="pre">${esc(n[f])}</p><p class="nmore">↕ 위아래로 스크롤해서 더 보기</p></div>`}).join('')}</div></article>`).join('');
+  return list.map(n=>`<button type="button" class="card nitem" data-act="nOpen" data-id="${esc(n.id)}">${n.cat?`<span class="bd ncat">${esc(n.cat)}</span>`:''}<span class="nit"><b>${esc(n.title||'제목 없음')}</b><small>${longDate(n.date)}</small></span>${ic('r','i nchev')}</button>`).join('');
+}
+function noteDetail(n){
+  return`<button type="button" class="back" data-act="nBack">${ic('l')} 뒤로가기</button><article class="card ncard"><h3 class="ch">${n.cat?`<span class="bd ncat">${esc(n.cat)}</span>`:''}<b>${esc(n.title||'제목 없음')}</b><button class="ib" data-act="nEdit" data-id="${esc(n.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="nDelL" data-id="${esc(n.id)}" aria-label="삭제">${ic('trash')}</button></h3><div class="cb"><p class="meta" style="margin:0">${longDate(n.date)}</p>${[['see','본','본 것'],['learn','깨','깨달은 것'],['apply','적','적용할 것']].filter(f=>n[f[0]]).map(([f,i,l])=>{const k=n.id+'|'+f,op=k in NOPEN?NOPEN[k]:f!=='see'; return`<div class="nsec ${f}${op?' open':''}"><button type="button" class="nh" data-act="nTog" data-k="${esc(k)}" aria-expanded="${op}"><i>${i}</i>${l}<small class="nmore">↕ 스크롤해서 더 보기</small>${ic('down','i nchev')}</button><p class="pre">${esc(n[f])}</p></div>`}).join('')}</div></article>`;
 }
 function noteForm(){
   const n=st.nform.id?S.notes[st.nform.id]:null;
@@ -759,7 +764,7 @@ function toTrash(kind,data,label,cid){const id=uid();commit('trash',id,{id,kind,
 let purged=false;function purgeTrash(){if(purged)return;purged=true;const lim=addD(todayK(),-30);Object.values(S.trash).forEach(x=>{if(!x.at||x.at<lim)commit('trash',x.id,null)})}
 const saveCfg=patch=>{const s={...(S.settings||{}),...patch};commit('settings','settings',s);applyTheme();renderModal();render()};
 const A={
- nav:b=>{flushAuto();if(b.dataset.v===st.view){if(b.dataset.v==='customers'){st.cust=null;st.addCust=false;st.pform=st.mform=null}if(b.dataset.v==='notes')st.nform=null}go(b.dataset.v)},
+ nav:b=>{flushAuto();if(b.dataset.v===st.view){if(b.dataset.v==='customers'){st.cust=null;st.addCust=false;st.pform=st.mform=null}if(b.dataset.v==='notes'){st.nform=null;st.nview=null}}go(b.dataset.v)},
  settings:()=>openModal('settings'),
  gEnd:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});closeModal()},
  gTheme:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});st.thOpen=true;openModal('settings')},
@@ -833,9 +838,11 @@ const A={
  nNew:()=>{st.nform={id:null};render();scrollTo(0,0)},
  nEdit:b=>{st.nform={id:b.dataset.id};render();scrollTo(0,0)},
  nCancel:()=>{flushAuto();const f=$('#nForm'),fd=f&&new FormData(f);if(f&&['title','see','learn','apply'].some(k=>String(fd.get(k)||'').trim()))f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));else{st.nform=null;render()}},
- nDelL:async b=>{const n=S.notes[b.dataset.id];if(!n)return;if(!await ask('이 노트를 지울까요?'))return;toTrash('note',n,n.title||'제목 없는 노트');commit('notes',n.id,null);render()},
- nDel:async()=>{const n=S.notes[st.nform?.id];if(!n)return;if(!await ask('이 노트를 지울까요?'))return;toTrash('note',n,n.title||'제목 없는 노트');commit('notes',n.id,null);st.nform=null;render()},
+ nDelL:async b=>{const n=S.notes[b.dataset.id];if(!n)return;if(!await ask('이 노트를 지울까요?'))return;toTrash('note',n,n.title||'제목 없는 노트');commit('notes',n.id,null);st.nview=null;render()},
+ nDel:async()=>{const n=S.notes[st.nform?.id];if(!n)return;if(!await ask('이 노트를 지울까요?'))return;toTrash('note',n,n.title||'제목 없는 노트');commit('notes',n.id,null);st.nform=null;st.nview=null;render()},
  nMon:b=>{st.nmon=shiftM(st.nmon,+b.dataset.n);render()},
+ nOpen:b=>{st.nview=b.dataset.id;render();scrollTo(0,0);setTimeout(()=>document.querySelectorAll('.nsec.open .pre').forEach(nMore),0)},
+ nBack:()=>{st.nview=null;render()},
  nTog:b=>{const sec=b.closest('.nsec'),o=!sec.classList.contains('open');sec.classList.toggle('open',o);b.setAttribute('aria-expanded',o);NOPEN[b.dataset.k]=o;nMore(sec.querySelector('.pre'))},
  nMonOnly:()=>{st.nmon=ym(todayK());render()},
  nCat:b=>{st.ncat=b.dataset.v;render()},
