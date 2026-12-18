@@ -39,8 +39,8 @@ rep('</style>\n</head>', '''#login{position:fixed;inset:0;z-index:60;background:
 #login[hidden]{display:none}
 .lg{width:100%;max-width:360px;text-align:center}
 .lg .lgicon{width:88px;height:88px;border-radius:20px;display:block;margin:0 auto 22px;border:1px solid var(--line)}
-.lg .hg2{color:color-mix(in srgb,var(--muted) 60%,var(--ink));font-style:italic;font-size:14px;letter-spacing:.02em;margin:0 0 4px}
-.lg h1{font-family:'Montserrat','나눔스퀘어','NanumSquare',sans-serif;font-size:28px;font-weight:800;margin:0 0 28px;letter-spacing:-.01em}
+.lg .hg2{color:color-mix(in srgb,var(--muted) 60%,var(--ink));font-style:italic;font-size:14px;letter-spacing:.02em;line-height:1.15;margin:0 0 3px}
+.lg h1{font-family:'Montserrat','나눔스퀘어','NanumSquare',sans-serif;font-size:28px;font-weight:800;line-height:1.15;margin:0 0 28px;letter-spacing:-.01em}
 .lg p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 24px}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:6px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
 .gbtn svg{width:20px;height:20px}
