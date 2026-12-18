@@ -291,6 +291,9 @@ main{max-width:1180px;padding:28px 32px}
 #toast{text-align:center;word-break:keep-all;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}.okmark{min-width:44px;justify-content:center}
 .ckb{flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:4px;background:var(--card);display:grid;place-items:center;padding:0;cursor:pointer;margin-right:4px}.ckb.on{background:var(--chk);border-color:var(--chk);color:#fff}.ckb svg{width:18px;height:18px;stroke-width:3}
 @media(max-width:959px){.tabs::after{content:'';position:absolute;left:0;right:0;top:100%;height:300px;background:var(--card)}}
+.sbar{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 0 14px}.sbar b{font-size:17px;font-weight:700}.sbk{position:absolute;left:-8px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}.sbk svg{width:24px;height:24px}
+.sbar+h4{margin-top:8px}.slead{font-size:22px;font-weight:700;line-height:1.45;margin:18px 0 26px}
+.scards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scard{display:flex;flex-direction:column;gap:14px;text-align:left;min-height:170px;padding:18px 16px;border-radius:16px;background:var(--soft);border:1.5px solid transparent;color:var(--muted)}.scard b{font-size:18px}.scard small{font-size:14px;line-height:1.6}.scard[aria-pressed=true]{color:var(--ink);border-color:var(--acc);background:var(--card)}
 </style>
 </head>
 <body>
@@ -772,8 +775,7 @@ ${st.thOpen?`<div class="thlist">${Object.entries(THEMES).map(([k,v])=>`<button 
 <div class="crow mt"><label class="btn colorbtn"><i style="background:${cur}"></i>직접 고르기<input type="color" id="chkPick" value="${cur}"></label>${c.chk?'<button class="btn o" data-act="chk" data-v="">테마 기본색으로</button>':''}</div>
 <div class="crow mt"><span class="hint">색상 코드</span><input type="text" id="chkHex" value="${cur}" maxlength="7" style="width:8.5em;flex:none" aria-label="색상 코드"><button class="btn" data-act="chkHex">적용</button></div>
 `],
-   start:['시작 화면',`<p class="hint">앱을 열었을 때 처음 보이는 화면이에요.</p>${startSeg()}
-`],
+   start:['시작 화면',`<p class="slead">앱을 열었을 때<br>처음 보일 화면을 골라 주세요</p><div class="scards">${[['today','오늘','데일리 체크, 챙길 고객, 일정을 한 화면에서 봐요.'],['month','달력','한 달 일정을 한눈에 보고 날짜별로 관리해요.']].map(([v,t,d])=>`<button class="scard" data-act="startSet" data-v="${v}" aria-pressed="${((S.settings||{}).start||'today')===v}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>`],
    tags:['태그 그룹',`<h4 class="tgh">태그 목록<button class="ib" data-act="tgAdd" aria-label="태그 그룹 추가">${ic('plus')}</button></h4>
 ${c.tags.length?c.tags.map(g=>`<div class="tgrow"><button class="tgdot" style="background:${tagColor(g)}" data-act="tgPal" data-id="${esc(g.id)}" aria-label="${esc(g.name)} 색상 고르기" aria-expanded="${st.tgOpen===g.id}"></button><input type="text" class="tgname" id="tgn-${esc(g.id)}" data-tg="${esc(g.id)}" value="${esc(g.name)}" aria-label="태그 이름"><button class="ib" data-act="tgDel" data-id="${esc(g.id)}" aria-label="${esc(g.name)} 태그 삭제">${ic('trash')}</button></div>${st.tgOpen===g.id?`<div class="sws tgpal">${t.tags.map((h,i)=>`<button class="swb ${g.c===i?'on':''}" style="background:${h}" data-act="tgSet" data-id="${esc(g.id)}" data-v="${i}" aria-label="색상 ${i+1}"></button>`).join('')}</div>`:''}`).join(''):'<p class="hint">태그가 없어요. + 를 눌러 만들어 보세요.</p>'}
 <p class="hint">색 네모를 누르면 색을 고를 수 있고, 이름은 바로 고칠 수 있어요.</p>
@@ -790,9 +792,9 @@ ${st.bk?`<textarea rows="1" id="bkText" class="mt" placeholder="백업 내용을
    trash:['휴지통',`<p class="hint">지운 고객, 노트, 일정, 구매 기록, 소통 기록은 30일 동안 여기에 보관돼요.</p>
 ${(()=>{const l=Object.values(S.trash).sort((a,b)=>(b.at||'').localeCompare(a.at||''));return l.length?l.map(x=>`<div class="trrow"><div class="grow"><b>${esc(x.label||KIND[x.kind])}</b><small>${KIND[x.kind]||''} · ${esc(x.at)} 삭제 · ${Math.max(0,30-Math.round((pd(todayK())-pd(x.at))/864e5))}일 뒤 사라짐</small></div><button class="btn o sm" data-act="trRestore" data-id="${esc(x.id)}">되살리기</button><button class="ib" data-act="trDel" data-id="${esc(x.id)}" aria-label="완전히 지우기">${ic('trash')}</button></div>`).join(''):'<p class="empty">비어 있어요.</p>'})()}`]};
   const pg=st.sPage&&P[st.sPage];
-  if(pg)return`<div class="shd"><button class="back" data-act="sBack">${ic('l')} 설정</button></div><h2 class="sptitle">${pg[0]}</h2>${pg[1]}`;
+  if(pg)return`<div class="sbar"><button class="sbk" data-act="sBack" aria-label="설정으로">${ic('l')}</button><b>${pg[0]}</b></div>${pg[1]}`;
   const row=(k,t)=>`<button class="srow" data-act="sPage" data-v="${k}"><b class="grow">${t}</b>${ic('r')}</button>`;
-  return`<div class="shd"><button class="back" data-act="close">${ic('l')} 뒤로가기</button></div><h2 class="sptitle">설정</h2>
+  return`<div class="sbar"><button class="sbk" data-act="close" aria-label="뒤로가기">${ic('l')}</button><b>설정</b></div>
 <div class="slist">${row('look','화면 꾸미기')}${row('start','시작 화면')}${row('tags','태그 그룹')}${row('trash','휴지통')}${row('backup','데이터 백업')}</div>
 <!--ACCT-->`;
 }
