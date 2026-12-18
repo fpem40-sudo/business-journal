@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Business Journal">
+<meta name="apple-mobile-web-app-title" content="H Journal">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/nanum-square@0.2.0/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
@@ -225,6 +225,7 @@ input[type=checkbox]:checked::after{content:"";width:7px;height:12px;border:soli
 .nh small{color:var(--muted);font-weight:400}
 .bd.ncat{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
 .nitem{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer}.nitem .nit{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nitem .nit b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nitem .nit small{color:var(--muted);font-size:12px}.nitem .nchev{flex:none;color:var(--muted);width:18px;height:18px}#nlist .nitem{margin:0}
+.bkrem{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 16px;margin:0 0 16px;font-size:14px}.bkrem .btn{flex:none}.bkmore summary{cursor:pointer;font-size:13px;color:var(--muted)}.bklast{margin-top:-4px}
 .nsec{--k:#cfe3f5;--kt:#2f5878;margin-top:14px}.nsec.learn{--k:#f6e2a4;--kt:#77560c}.nsec.apply{--k:#cbe8d3;--kt:#2c6640}
 .nsec .nh{margin:0;width:100%;border:0;background:none;padding:4px 0;font:inherit;font-weight:700;font-size:14px;color:inherit;cursor:pointer;text-align:left}.nsec.open .nh{margin-bottom:6px}.nsec .nchev{margin-left:auto;width:18px;height:18px;color:var(--muted);transition:transform .2s}.nsec.open .nchev{transform:rotate(180deg)}.nsec:not(.open) .pre{display:none}.nsec.see .pre{max-height:240px;overflow-y:auto;overscroll-behavior:contain}.nsec.nfade .pre{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.nmore{display:none;margin-left:auto;font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}.nsec.open.nscr .nmore+.nchev{margin-left:6px}.nsec.open.nscr .nmore{display:block}.nsec .nh i{border-radius:50%;background:var(--k);color:var(--kt);font-weight:800}
 .nsec .pre{margin:0;padding-left:10px;border-left:3px solid var(--k)}
@@ -262,7 +263,7 @@ input[type=checkbox]:checked::after{content:"";width:7px;height:12px;border:soli
 .tgrow{display:flex;align-items:center;gap:10px;padding:6px 0}
 .tgh{display:flex;align-items:center;justify-content:space-between}.tgrow .tgdot{width:30px;height:30px;border-radius:4px;border:1px solid var(--line);flex:none}.tgpal{margin:2px 0 10px 40px}.tgrow .tgname{flex:1;min-height:40px;padding:8px 12px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;z-index:60;font-size:15px;max-width:90vw;text-align:center}
-.cq{font-size:15px;margin:4px 0 18px}
+.cq{white-space:pre-line;font-size:15px;margin:4px 0 18px}
 @media(hover:hover){.btn:hover,.nb:hover,.ib:hover,.cp:hover,.grid2 button:hover,.seg>button:hover,.thopt:hover{filter:brightness(.96)}.cust:hover,.cell:hover{background:color-mix(in srgb,var(--soft) 60%,var(--card))}.tabs button:hover{color:var(--ink)}}
 @media(min-width:960px){
 body{padding-left:210px;padding-bottom:40px}
@@ -291,7 +292,7 @@ main{max-width:1180px;padding:28px 32px}
 .trrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.trrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.trrow b{font-weight:600;font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trrow .grow{min-width:0}
 .gstep{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.gstep p{margin:4px 0 8px;color:var(--muted);font-size:14px}.gn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:700}
 .okrow b{color:var(--muted)}.okmark{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:13px;white-space:nowrap}.okmark svg{width:16px;height:16px}
-.cprow{display:flex;align-items:center;gap:12px;position:relative}.cprow::after{content:"";position:absolute;left:25%;right:25%;bottom:0;border-bottom:1px solid var(--line)}.cprow label{flex:none;font-weight:600;font-size:14px}.cprow input{flex:1;min-width:0}
+.cprow{display:flex;align-items:center;gap:12px;position:relative;padding-bottom:4px}.cprow+.cb{padding-top:8px}.cprow label{flex:none;font-weight:600;font-size:14px}.cprow input{flex:1;min-width:0}
 #toast{text-align:center;word-break:keep-all;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}.okmark{min-width:44px;justify-content:center}
 .ckb{flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:4px;background:var(--card);display:grid;place-items:center;padding:0;cursor:pointer;margin-right:4px}.ckb.on{background:var(--chk);border-color:var(--chk);color:#fff}.ckb svg{width:18px;height:18px;stroke-width:3}
 @media(max-width:959px){.tabs::after{content:'';position:absolute;left:0;right:0;top:100%;height:300px;background:var(--card)}}
@@ -375,7 +376,8 @@ const THEMES={
  sky:{name:'스카이 블루',sub:'하늘 · 구름',bg:'#f5f9ff',card:'#fdfeff',head:'#d9e9fc',soft:'#ebf3fe',line:'#d6e4f6',ink:'#25303d',muted:'#7c8a9c',acc:'#5585bd',on:'#ffffff',deep:'#3b6699',accs:'#e3eefc',checks:['#5585bd','#9cc2ee','#a9a1e6','#f0b98a','#e3a3aa','#93cbb2'],tags:['#c9dcf2','#b1ccec','#dde9f8','#9dbde6','#c0d5ef','#e6effa','#8bb0de','#d2e0f2']},
  lavender:{name:'라벤더 미스트',sub:'라벤더 · 라일락',bg:'#f9f7fe',card:'#fefdff',head:'#e7dffb',soft:'#f2eefd',line:'#e2dbf4',ink:'#2f2a3e',muted:'#8a83a0',acc:'#8570bf',on:'#ffffff',deep:'#634f9c',accs:'#efe9fd',checks:['#8570bf','#c3b2ee','#e6a6c7','#9fc0e0','#a9cf9a','#f2c07e'],tags:['#dcd0f2','#c9b8ec','#e9e1f8','#b8a3e4','#d3c3f0','#f0ebfb','#a790da','#ddd3ee']},
  navy:{name:'네이비 골드',sub:'베이비 블루 · 골드',bg:'#f6f8fc',card:'#fdfeff',head:'#dce5f4',soft:'#edf2fa',line:'#d8e1ef',ink:'#1f2633',muted:'#7b8494',acc:'#5d78a6',on:'#ffffff',deep:'#3f5a88',accs:'#e5ecf8',checks:['#5d78a6','#7d96c2','#c9a85f','#d8bb7a','#e3a3aa','#93cbb2'],tags:['#d3def0','#f1e3bf','#e6edf8','#e8d29d','#bfd0ea','#f6ecd3','#c8d6ee','#dcc489']},
- mint:{name:'민트 크림',sub:'민트 · 크림',bg:'#f6fcf9',card:'#fdfffe',head:'#c4eddb',soft:'#e5f7ef',line:'#cdeadc',ink:'#1f3329',muted:'#76928a',acc:'#36896a',on:'#ffffff',deep:'#276b51',accs:'#daf3e8',checks:['#36896a','#7cc9a8','#9fc0e0','#c3b0e6','#f2b9a0','#e3a3aa'],tags:['#c4eddb','#a9e2c9','#d9f4e8','#93d6b9','#bde8d4','#e5f8ef','#7fcaa9','#cfe9dd']}
+ mint:{name:'민트 크림',sub:'민트 · 크림',bg:'#f6fcf9',card:'#fdfffe',head:'#c4eddb',soft:'#e5f7ef',line:'#cdeadc',ink:'#1f3329',muted:'#76928a',acc:'#36896a',on:'#ffffff',deep:'#276b51',accs:'#daf3e8',checks:['#36896a','#7cc9a8','#9fc0e0','#c3b0e6','#f2b9a0','#e3a3aa'],tags:['#c4eddb','#a9e2c9','#d9f4e8','#93d6b9','#bde8d4','#e5f8ef','#7fcaa9','#cfe9dd']},
+ mono:{name:'블랙 앤 화이트',sub:'화이트 · 차콜',bg:'#f7f7f7',card:'#ffffff',head:'#ececec',soft:'#f2f2f2',line:'#e1e1e1',ink:'#1a1a1a',muted:'#808080',acc:'#2b2b2b',on:'#ffffff',deep:'#111111',accs:'#ececec',checks:['#2b2b2b','#6e6e6e','#a3a3a3','#4a4a4a','#8a8a8a','#c4c4c4'],tags:['#e3e3e3','#cfcfcf','#eeeeee','#bdbdbd','#d9d9d9','#f3f3f3','#acacac','#e8e8e8']}
 };
 const DEF_ITEMS=['비전보드 리마인드','소셜경영 피드','소셜경영 스토리','소셜경영 팀원 게시글에 댓글','운동','독서','영상/강의','스크립트'].map((l,i)=>({id:'c'+(i+1),label:l}));
 const DEF_TAGS=[{id:'personal',name:'개인',c:0},{id:'team',name:'팀',c:1}];
@@ -582,7 +584,7 @@ function autoRenew(){
   }
 }
 function render(){
-  needR=false;applyTheme();if(ready){autoRenew();purgeTrash();maybeGuide()}
+  needR=false;applyTheme();if(ready){autoRenew();purgeTrash();maybeGuide();bkInit()}
   document.querySelectorAll('.tabs button').forEach(b=>b.dataset.v===st.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(!ready){main.innerHTML='<p class="loading">기록을 불러오는 중이에요…</p>';return}
   main.innerHTML=V[st.view]();grow(main);
@@ -597,7 +599,7 @@ V.today=()=>{
   return`<div class="dnav"><button class="nb" data-act="dayMove" data-n="-1" aria-label="이전 날">${ic('l')}</button>
 <div><small${k===t?'':' style="visibility:hidden"'}>오늘</small><span class="dt sm"><button data-act="dayToday">${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일</button><span class="pick">${ic('down')}<input type="date" id="dayPick" value="${k}" aria-label="날짜 고르기"></span></span><small>${k===t?'날짜를 누르거나 좌우로 이동':'날짜를 누르면 오늘로 이동'}</small></div>
 <button class="nb" data-act="dayMove" data-n="1" aria-label="다음 날">${ic('r')}</button></div>
-<div class="cols"><div>${k===t?careCard(t):''}<section class="card"><h3 class="ch">데일리 체크<span class="pill r">${pct}%</span></h3><div class="cb dl"><div class="prog">${ring(n,tot)}<div class="msg">${msg}</div></div>
+${k===t?bkBanner():''}<div class="cols"><div>${k===t?careCard(t):''}<section class="card"><h3 class="ch">데일리 체크<span class="pill r">${pct}%</span></h3><div class="cb dl"><div class="prog">${ring(n,tot)}<div class="msg">${msg}</div></div>
 ${cfg().items.map(i=>`<label class="chk"><input type="checkbox" data-chk="${esc(i.id)}" ${day.checks?.[i.id]?'checked':''}><span>${esc(i.label)}</span></label>`).join('')}</div></section>
 </div><div><section class="card"><h3 class="ch">일정</h3><div class="cb">${evs.length?evs.map(e=>evRow(e,k)).join(''):'<p class="empty">일정이 아직 없어요.</p>'}<button class="btn w mt" data-act="evNew" data-d="${k}">${ic('plus')} 일정 추가</button></div></section>
 <section class="card"><h3 class="ch">몸상태</h3><div class="cb"><textarea rows="1" class="s" data-f="days|${k}|body" placeholder="컨디션, 수면, 운동 후 느낌">${esc(day.body||'')}</textarea></div></section>
@@ -769,6 +771,21 @@ ${n?'<button type="button" class="btn d w mt" data-act="nDel">'+ic('trash')+' �
 /* ---------- modals ---------- */
 function openModal(kind){st.modal=kind;renderModal(true);modal.hidden=false;document.body.style.overflow='hidden'}
 function closeModal(){if(st.modal==='guide'&&!(S.settings||{}).guided)commit('settings','settings',{...(S.settings||{}),guided:true});modal.hidden=true;st.modal='';document.body.style.overflow='';render()}
+const BK_DAYS=30;
+const hasData=()=>['customers','notes','days','events'].some(c=>Object.keys(S[c]||{}).length);
+function bkInit(){const s=S.settings||{};if(!s.lastBackup&&!s.bkSince&&hasData())commit('settings','settings',{...s,bkSince:Date.now()})}
+function bkAge(){const s=S.settings||{};const t=s.lastBackup||s.bkSince;return t?Math.floor((Date.now()-t)/864e5):0}
+const bkDue=()=>hasData()&&bkAge()>=BK_DAYS;
+function bkMark(){commit('settings','settings',{...(S.settings||{}),lastBackup:Date.now()});renderModal();render()}
+function bkData(){return JSON.stringify({app:'business-journal',v:1,at:new Date().toISOString(),settings:S.settings,...Object.fromEntries(COLS.map(c=>[c,S[c]]))})}
+function bkSummary(o){const n=c=>Object.keys(o[c]||{}).length;const d=o.at?new Date(o.at):null;return`${d?`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 백업`:'날짜 없는 백업'}\n고객 ${n('customers')}명 · 노트 ${n('notes')}개 · 일정 ${n('events')}개 · 데일리 기록 ${n('days')}일`}
+async function applyBackup(o){
+  if(!o||o.app!=='business-journal'){toast('Business Journal 백업이 아니에요.');return}
+  if(!await ask(`이 백업을 불러올까요?\n\n${bkSummary(o)}\n\n같은 기록은 백업 내용으로 바뀌고, 나머지 기록은 그대로 남아요.`,'불러오기'))return;
+  if(o.settings)commit('settings','settings',{...o.settings,lastBackup:(S.settings||{}).lastBackup||o.settings.lastBackup,bkSince:(S.settings||{}).bkSince||o.settings.bkSince});
+  let n=0;COLS.forEach(c=>Object.values(o[c]||{}).forEach(x=>{if(x&&typeof x==='object'&&x.id){commit(c,String(x.id),x);n++}}));
+  st.bk=false;toast(`기록 ${n}개를 불러왔어요.`);renderModal();render()}
+function bkBanner(){if(!bkDue())return'';const a=(S.settings||{}).lastBackup;return`<div class="bkrem"><span>${a?`마지막 백업 후 ${bkAge()}일이 지났어요.`:'아직 백업 파일이 없어요.'}</span><button class="btn sm" data-act="bkGo">백업하기</button></div>`}
 function maybeGuide(){if(st.guided)return;st.guided=true;const s=S.settings||{};if(s.guided)return;
   if(Object.keys(S.customers).length||Object.keys(S.notes).length||Object.keys(S.days).length||Object.keys(S.events).length){commit('settings','settings',{...s,guided:true});return}
   setTimeout(()=>{if(modal.hidden)openModal('guide')},300)}
@@ -828,10 +845,14 @@ ${st.thOpen?`<div class="thlist">${Object.entries(THEMES).map(([k,v])=>`<button 
 ${c.tags.length?c.tags.map(g=>`<div class="tgrow"><button class="tgdot" style="background:${tagColor(g)}" data-act="tgPal" data-id="${esc(g.id)}" aria-label="${esc(g.name)} 색상 고르기" aria-expanded="${st.tgOpen===g.id}"></button><input type="text" class="tgname" id="tgn-${esc(g.id)}" data-tg="${esc(g.id)}" value="${esc(g.name)}" aria-label="태그 이름"><button class="ib" data-act="tgDel" data-id="${esc(g.id)}" aria-label="${esc(g.name)} 태그 삭제">${ic('trash')}</button></div>${st.tgOpen===g.id?`<div class="sws tgpal">${t.tags.map((h,i)=>`<button class="swb ${g.c===i?'on':''}" style="background:${h}" data-act="tgSet" data-id="${esc(g.id)}" data-v="${i}" aria-label="색상 ${i+1}"></button>`).join('')}</div>`:''}`).join(''):'<p class="hint">태그가 없어요. + 를 눌러 만들어 보세요.</p>'}
 <p class="hint">색 네모를 누르면 색을 고를 수 있고, 이름은 바로 고칠 수 있어요.</p>
 ${fbUser?`<h4>계정</h4><div class="acct"><div class="grow"><b>${esc(fbUser.displayName||'')}</b><small class="meta">${esc(fbUser.email||'')}</small></div><button class="btn o sm" data-act="logout">로그아웃</button></div>`:''}
-<h4>데이터 백업</h4><p class="hint">${mode==='db'?'모든 기록은 내 구글 계정에 저장돼요. 로그아웃했다가 다시 들어와도, 다른 기기에서 열어도 그대로 있어요. 내 기록은 나만 볼 수 있어요.':'지금은 이 기기에만 저장되고 있어요. 꼭 백업해 두세요.'} 혹시 모르니 가끔 ‘백업 복사’를 눌러 메모장이나 카카오톡 나에게 보내기에 붙여 두세요.</p>
-<div class="crow"><button class="btn" data-act="bkCopy">백업 복사</button><button class="btn o" data-act="bkOpen" aria-expanded="${st.bk}">백업 불러오기</button></div>
-${st.bk?`<textarea rows="1" id="bkText" class="mt" placeholder="백업 내용을 붙여 넣으세요"></textarea><button class="btn p w mt" data-act="bkLoad">이 백업 불러오기</button>`:''}
+<h4>데이터 백업</h4><p class="hint">${mode==='db'?'모든 기록은 내 구글 계정에 저장돼요. 로그아웃했다가 다시 들어와도, 다른 기기에서 열어도 그대로 있어요. 내 기록은 나만 볼 수 있어요.':'지금은 이 기기에만 저장되고 있어요. 꼭 백업해 두세요.'} 한 달에 한 번 백업 파일을 저장해 두세요. ‘파일에 저장’이나 카카오톡 나에게 보내기로 보관하면 돼요.</p>
+<p class="hint bklast">${(S.settings||{}).lastBackup?`마지막 백업: ${longDate(dk(new Date((S.settings||{}).lastBackup)))}`:'아직 백업 파일을 저장한 적이 없어요.'}</p>
+<div class="crow"><button class="btn p" data-act="bkFile">백업 파일 저장</button><button class="btn o" data-act="bkPick">백업 파일 불러오기</button></div><input type="file" id="bkFileIn" accept=".json,application/json,text/plain" hidden>
 <div id="bkOut"></div>
+<details class="bkmore mt"><summary>다른 방법: 글자로 복사·붙여넣기</summary>
+<div class="crow mt"><button class="btn" data-act="bkCopy">백업 복사</button><button class="btn o" data-act="bkOpen" aria-expanded="${st.bk}">백업 붙여넣기</button></div>
+${st.bk?`<textarea rows="1" id="bkText" class="mt" placeholder="백업 내용을 붙여 넣으세요"></textarea><button class="btn p w mt" data-act="bkLoad">이 백업 불러오기</button>`:''}
+<div id="bkOut2"></div></details>
 <h4>휴지통</h4><p class="hint">지운 고객, 노트, 일정, 구매 기록, 소통 기록은 30일 동안 여기에 보관돼요.</p>
 ${(()=>{const l=Object.values(S.trash).sort((a,b)=>(b.at||'').localeCompare(a.at||''));return l.length?l.map(x=>`<div class="trrow"><div class="grow"><b>${esc(x.label||KIND[x.kind])}</b><small>${KIND[x.kind]||''} · ${esc(x.at)} 삭제 · ${Math.max(0,30-Math.round((pd(todayK())-pd(x.at))/864e5))}일 뒤 사라짐</small></div><button class="btn o sm" data-act="trRestore" data-id="${esc(x.id)}">되살리기</button><button class="ib" data-act="trDel" data-id="${esc(x.id)}" aria-label="완전히 지우기">${ic('trash')}</button></div>`).join(''):'<p class="empty">비어 있어요.</p>'})()}`;
 }
@@ -936,18 +957,22 @@ const A={
  tgSet:b=>{st.tgOpen=null;saveCfg({tags:cfg().tags.map(g=>g.id===b.dataset.id?{...g,c:+b.dataset.v}:g)})},
  tgCycle:b=>saveCfg({tags:cfg().tags.map(g=>g.id===b.dataset.id?{...g,c:typeof g.c==='number'?(g.c+1)%8:0}:g)}),
  tgDel:async b=>{const g=tagOf(b.dataset.id);if(!g||!await ask(`‘${g.name}’ 태그를 지울까요? 이 태그가 붙은 일정은 ‘태그 없음’이 돼요.`))return;if(st.tagF===g.id)st.tagF='all';saveCfg({tags:cfg().tags.filter(x=>x.id!==g.id)})},
- bkCopy:async()=>{const data=JSON.stringify({app:'business-journal',v:1,at:new Date().toISOString(),settings:S.settings,...Object.fromEntries(COLS.map(c=>[c,S[c]]))});
+ bkFile:async()=>{const data=bkData(),name=`BusinessJournal-backup-${todayK()}.json`;
+   let file=null;try{file=new File([data],name,{type:'application/json'})}catch(e){}
+   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});bkMark();toast('백업 파일을 저장했어요.');return}catch(e){if(e&&e.name==='AbortError')return}}
+   try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);bkMark();toast('백업 파일을 내려받았어요.')}
+   catch(e){toast('파일로 저장하지 못했어요. 아래 ‘다른 방법’으로 복사해 주세요.')}},
+ bkGo:()=>{openModal('settings');setTimeout(()=>{const h=[...modal.querySelectorAll('h4')].find(x=>x.textContent==='데이터 백업');if(h)h.scrollIntoView({block:'start'})},60)},
+ bkPick:()=>{const i=$('#bkFileIn');if(i){i.value='';i.click()}},
+ bkCopy:async()=>{const data=bkData();
    let ok=false;try{await navigator.clipboard.writeText(data);ok=true}catch(e){}
-   const out=$('#bkOut');out.innerHTML=`<p class="hint mt">${ok?'백업 내용을 복사했어요. 메모장이나 카카오톡 나에게 보내기에 붙여 넣어 두세요.':'아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.'}</p><textarea rows="1" readonly id="bkRaw" class="s"></textarea>`;$('#bkRaw').value=data;if(!ok)$('#bkRaw').select()},
+   const out=$('#bkOut2');if(ok)bkMark();out.innerHTML=`<p class="hint mt">${ok?'백업 내용을 복사했어요. 메모장이나 카카오톡 나에게 보내기에 붙여 넣어 두세요.':'아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.'}</p><textarea rows="1" readonly id="bkRaw" class="s"></textarea>`;$('#bkRaw').value=data;if(!ok)$('#bkRaw').select()},
  bkOpen:()=>{st.bk=!st.bk;renderModal()},
  logout:()=>logout(),
  bkLoad:async()=>{let o;try{o=JSON.parse($('#bkText').value)}catch(e){toast('백업 내용을 읽지 못했어요. 처음부터 끝까지 그대로 붙여 넣어 주세요.');return}
-   if(!o||o.app!=='business-journal'){toast('Business Journal 백업이 아니에요.');return}
-   if(!await ask('백업을 불러올까요? 같은 기록은 백업 내용으로 바뀌고, 나머지 기록은 그대로 남아요.','불러오기'))return;
-   if(o.settings)commit('settings','settings',o.settings);
-   let n=0;COLS.forEach(c=>Object.values(o[c]||{}).forEach(x=>{if(x&&typeof x==='object'&&x.id){commit(c,String(x.id),x);n++}}));
-   st.bk=false;toast(`기록 ${n}개를 불러왔어요.`);renderModal();render()}
+   await applyBackup(o)}
 };
+document.addEventListener('change',async e=>{if(e.target.id!=='bkFileIn')return;const f=e.target.files&&e.target.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(x){toast('백업 파일을 읽지 못했어요. Business Journal에서 저장한 .json 파일인지 확인해 주세요.');return}await applyBackup(o)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
 document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();e.target.click()}
@@ -1038,7 +1063,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='a19ff68260';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='d4aa4f8a87';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>

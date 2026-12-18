@@ -163,6 +163,10 @@ rep("navigator.serviceWorker.register('sw.js').catch(()=>{});", f"""navigator.se
 if(location.protocol==='https:'){{const BJ_VER='{VER}';const chk=()=>fetch('version.json?t='+Date.now(),{{cache:'no-store'}}).then(r=>r.json()).then(o=>{{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}}).catch(()=>{{}});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{{if(!document.hidden)chk()}})}}""")
 
+# 웹앱에는 Claude 앱 전용 파일 저장 기능이 없으므로 그 부분을 뺀다
+import re as _re
+s, _n = _re.subn(r"   if\(window\.claude&&typeof window\.claude\.use==='function'\)\{.*?\n(?=   let file=null;)", "", s, flags=_re.S)
+assert _n == 1, 'downloads block not found'
 assert 'claude' not in s.lower(), [m.start() for m in re.finditer('claude', s, re.I)][:5]
 
 DIST.mkdir(exist_ok=True)
