@@ -2,6 +2,7 @@
 <!-- 웹앱 버전: https://hjournal.web.app | 소스와 배포: GitHub fpem40-sudo/business-journal (이 파일을 tools/app-source.html로 복사하고 python3 tools/build.py 실행 후 main에 push하면 Firebase에 자동 배포) -->
 <html lang="ko">
 <head>
+<script>try{var c=JSON.parse(localStorage.getItem('bj-theme-cache')||'null');if(c&&c.v){var r=document.documentElement;for(var k in c.v)r.style.setProperty('--'+k,c.v[k]);r.style.colorScheme=c.cs}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Business Journal</title>
@@ -535,13 +536,16 @@ const TA_MAX=226;const autoH=t=>{t.rows=1;t.style.height='auto';const h=Math.max
 const grow=el=>el.querySelectorAll('textarea').forEach(autoH);
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>grow(document),150)});
 
+const TKEY='bj-theme-cache';
 function applyTheme(){
+  if(!ready){try{const c=JSON.parse(localStorage.getItem(TKEY)||'null');if(c&&c.v){const r=document.documentElement;for(const k in c.v)r.style.setProperty('--'+k,c.v[k]);r.style.colorScheme=c.cs;return}}catch(e){}}
   const t=th(),r=document.documentElement,a=r.dataset.theme;
   const md=(S.settings||{}).mode||'light';const dark=md==='dark'||(md==='auto'&&(a==='dark'||(!a&&matchMedia('(prefers-color-scheme: dark)').matches)));
   const v=dark?{bg:`color-mix(in srgb,${t.acc} 9%,#171615)`,card:`color-mix(in srgb,${t.acc} 10%,#211f1d)`,head:`color-mix(in srgb,${t.acc} 24%,#1e1c1a)`,soft:`color-mix(in srgb,${t.acc} 20%,#252321)`,line:`color-mix(in srgb,${t.acc} 26%,#3a3633)`,ink:'#eee9e3',muted:'#a9a198',acc:t.acc,on:t.on,acct:`color-mix(in srgb,${t.acc} 70%,#fff)`,accs:`color-mix(in srgb,${t.acc} 35%,#2a2725)`}:{bg:t.bg,card:t.card,head:t.head,soft:t.soft,line:t.line,ink:t.ink,muted:t.muted,acc:t.acc,on:t.on,acct:t.deep,accs:t.accs};
   for(const k in v)r.style.setProperty('--'+k,v[k]);
   r.style.setProperty('--chk',chkColor());
   r.style.colorScheme=dark?'dark':'light';
+  if(ready)try{localStorage.setItem(TKEY,JSON.stringify({v:{...v,chk:chkColor()},cs:dark?'dark':'light'}))}catch(e){}
 }
 new MutationObserver(()=>applyTheme()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
@@ -1091,7 +1095,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='2169bb4100';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='bf313a786b';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>
