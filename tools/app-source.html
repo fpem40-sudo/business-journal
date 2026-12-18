@@ -20,7 +20,7 @@ button:disabled{opacity:.35;cursor:default}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .top{position:sticky;top:0;z-index:20;background:var(--head);display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) max(16px,calc((100% - 720px)/2)) 10px}
 .brand{font-family:'Montserrat','나눔스퀘어','NanumSquare',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.01em}
-.brandw{display:flex;flex-direction:column;line-height:1.15;margin-right:auto;min-width:0}.hg{color:color-mix(in srgb,var(--muted) 60%,var(--ink));font-size:12px;font-style:italic;letter-spacing:.02em;margin-bottom:3px}
+.brandw{cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;line-height:1.15;margin-right:auto;min-width:0}.hg{color:color-mix(in srgb,var(--muted) 60%,var(--ink));font-size:12px;font-style:italic;letter-spacing:.02em;margin-bottom:3px}
 .gear{width:44px;height:44px;border-radius:10px;background:transparent;display:grid;place-items:center;margin-right:-10px}.gear:active{background:color-mix(in srgb,var(--card) 65%,transparent)}
 #banner{max-width:720px;margin:12px auto 0;padding:10px 14px;border-radius:6px;background:var(--accs);font-size:14px}
 main{max-width:720px;margin:0 auto;padding:16px}
@@ -298,7 +298,7 @@ main{max-width:1180px;padding:28px 32px}
 </head>
 <body>
 <header class="top">
-  <div class="brandw"><span class="hg">H Group official</span><b class="brand">Business Journal</b></div>
+  <div class="brandw" data-act="home" role="button" tabindex="0" aria-label="시작 화면으로"><span class="hg">H Group official</span><b class="brand">Business Journal</b></div>
   <button class="gear" data-act="settings" aria-label="설정"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <div id="banner" hidden></div>
@@ -808,6 +808,7 @@ const saveCfg=patch=>{const s={...(S.settings||{}),...patch};commit('settings','
 const A={
  nav:b=>{st.touched=true;flushAuto();if(b.dataset.v===st.view){if(b.dataset.v==='customers'){st.cust=null;st.addCust=false;st.pform=st.mform=null}if(b.dataset.v==='notes'){st.nform=null;st.nview=null}}go(b.dataset.v)},
  settings:()=>{st.sPage='';openModal('settings')},
+ home:()=>{flushAuto();st.touched=true;const v=(S.settings||{}).start==='month'?'month':'today';const t=todayK();st.day=t;st.mon=ym(t);st.sel=t;go(v)},
  sPage:b=>{st.sPage=b.dataset.v;renderModal(true);sheet.scrollTop=0},
  sBack:()=>{st.sPage='';renderModal(true);sheet.scrollTop=0},
  gEnd:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});closeModal()},
