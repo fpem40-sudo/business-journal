@@ -457,6 +457,9 @@ function resetData(){
 async function gLogin(){
   const b=$('#gLogin');b.disabled=true;lgErr('');
   const pv=new firebase.auth.GoogleAuthProvider();pv.setCustomParameters({prompt:'select_account'});
+  const same=location.hostname===(window.FB_CONFIG||{}).authDomain;
+  const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(same&&mobile){try{await firebase.auth().signInWithRedirect(pv);return}catch(e){console.error(e);b.disabled=false}}
   try{await firebase.auth().signInWithPopup(pv)}
   catch(e){
     const c=e&&e.code||'';

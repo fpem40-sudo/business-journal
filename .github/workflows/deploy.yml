@@ -1,0 +1,18 @@
+# main에 올라오면 Firebase 호스팅(https://business-journal-85728.firebaseapp.com)에 자동으로 배포해요.
+# 저장소 Settings > Secrets and variables > Actions 에 FIREBASE_SERVICE_ACCOUNT(서비스 계정 키 JSON)가 있어야 해요.
+name: Deploy to Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: business-journal-85728
