@@ -1,9 +1,48 @@
 {
-  "hosting": {
-    "public": ".",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "tools/**", "README.md"],
-    "headers": [
-      {"source": "**/*.@(html|js|webmanifest)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
-    ]
-  }
+  "hosting": [
+    {
+      "site": "h-journal",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**",
+        "tools/**",
+        "README.md"
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(html|js|webmanifest)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ],
+      "public": "."
+    },
+    {
+      "site": "business-journal-85728",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**",
+        "tools/**",
+        "README.md"
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(html|js|webmanifest)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ],
+      "public": "."
+    }
+  ]
 }

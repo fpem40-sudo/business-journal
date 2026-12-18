@@ -2,7 +2,7 @@
 // 비밀번호가 아니라 앱이 어느 저장소를 쓰는지 알려 주는 공개 정보예요. 기록은 보안 규칙(firestore.rules)으로 지켜요.
 window.FB_CONFIG = {
   apiKey: "AIzaSyA_qgvmzJCQYQfLYv-tRIFgnJbaXRNe4_M",
-  authDomain: "business-journal-85728.firebaseapp.com",
+  authDomain: "h-journal.web.app",
   projectId: "business-journal-85728",
   storageBucket: "business-journal-85728.firebasestorage.app",
   messagingSenderId: "396142795252",

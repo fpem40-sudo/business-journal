@@ -142,7 +142,7 @@ rep('<script>\n{', '''<script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script>if(/github\\.io$|web\\.app$/.test(location.hostname)&&window.FB_CONFIG&&FB_CONFIG.authDomain)location.replace('https://'+FB_CONFIG.authDomain+'/'+location.search+location.hash)</script>
+<script>if(window.FB_CONFIG&&FB_CONFIG.authDomain&&location.protocol==='https:'&&location.hostname!==FB_CONFIG.authDomain)location.replace('https://'+FB_CONFIG.authDomain+'/'+location.search+location.hash)</script>
 <script>
 {''')
 
