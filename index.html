@@ -873,7 +873,7 @@ ${(()=>{const l=Object.values(S.trash).sort((a,b)=>(b.at||'').localeCompare(a.at
   const bl=(S.settings||{}).lastBackup?`마지막 백업 ${longDate(dk(new Date((S.settings||{}).lastBackup)))}`:'아직 백업하지 않았어요';
   const row=(k,t,d)=>`<button class="srow" data-act="sPage" data-v="${k}"><span class="grow"><b>${t}</b><small>${d}</small></span>${ic('r')}</button>`;
   return`<div class="shd"><h2>설정</h2><button class="ib" data-act="close" aria-label="닫기">${ic('x')}</button></div>
-<div class="slist">${row('look','화면 꾸미기',`${t.name} · ${({light:'밝게',dark:'어둡게',auto:'기기 설정 따라'})[(S.settings||{}).mode||'light']}`)}${row('start','시작 화면',sv)}${row('tags','태그 그룹',c.tags.length?c.tags.map(g=>esc(g.name)).join(' · '):'태그 없음')}${row('backup','데이터 백업',bl)}${row('trash','휴지통',trN?`${trN}개 보관 중`:'비어 있어요')}</div>
+<div class="slist">${row('look','화면 꾸미기',`${t.name} · ${({light:'밝게',dark:'어둡게',auto:'기기 설정 따라'})[(S.settings||{}).mode||'light']}`)}${row('start','시작 화면',sv)}${row('tags','태그 그룹',c.tags.length?c.tags.map(g=>esc(g.name)).join(' · '):'태그 없음')}${row('trash','휴지통',trN?`${trN}개 보관 중`:'비어 있어요')}${row('backup','데이터 백업',bl)}</div>
 ${fbUser?`<h4>계정</h4><div class="acct"><div class="grow"><b>${esc(fbUser.displayName||'')}</b><small class="meta">${esc(fbUser.email||'')}</small></div><button class="btn o sm" data-act="logout">로그아웃</button></div>`:''}`;
 }
 
@@ -1086,7 +1086,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='54de2331d3';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='4c8e07527e';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>

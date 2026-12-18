@@ -794,7 +794,7 @@ ${(()=>{const l=Object.values(S.trash).sort((a,b)=>(b.at||'').localeCompare(a.at
   const bl=(S.settings||{}).lastBackup?`마지막 백업 ${longDate(dk(new Date((S.settings||{}).lastBackup)))}`:'아직 백업하지 않았어요';
   const row=(k,t,d)=>`<button class="srow" data-act="sPage" data-v="${k}"><span class="grow"><b>${t}</b><small>${d}</small></span>${ic('r')}</button>`;
   return`<div class="shd"><h2>설정</h2><button class="ib" data-act="close" aria-label="닫기">${ic('x')}</button></div>
-<div class="slist">${row('look','화면 꾸미기',`${t.name} · ${({light:'밝게',dark:'어둡게',auto:'기기 설정 따라'})[(S.settings||{}).mode||'light']}`)}${row('start','시작 화면',sv)}${row('tags','태그 그룹',c.tags.length?c.tags.map(g=>esc(g.name)).join(' · '):'태그 없음')}${row('backup','데이터 백업',bl)}${row('trash','휴지통',trN?`${trN}개 보관 중`:'비어 있어요')}</div>
+<div class="slist">${row('look','화면 꾸미기',`${t.name} · ${({light:'밝게',dark:'어둡게',auto:'기기 설정 따라'})[(S.settings||{}).mode||'light']}`)}${row('start','시작 화면',sv)}${row('tags','태그 그룹',c.tags.length?c.tags.map(g=>esc(g.name)).join(' · '):'태그 없음')}${row('trash','휴지통',trN?`${trN}개 보관 중`:'비어 있어요')}${row('backup','데이터 백업',bl)}</div>
 <!--ACCT-->`;
 }
 
