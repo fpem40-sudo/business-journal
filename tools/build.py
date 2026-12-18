@@ -134,8 +134,7 @@ rep("banner('Claude 계정 저장소에 연결하지 못해서, 지금은 이 �
 # 설정: 백업 안내 + 계정
 rep("'모든 기록은 Claude 계정에 저장돼요. 로그아웃했다가 다시 들어와도, 다른 기기에서 열어도 그대로 있어요.'",
     "'모든 기록은 내 구글 계정에 저장돼요. 로그아웃했다가 다시 들어와도, 다른 기기에서 열어도 그대로 있어요. 내 기록은 나만 볼 수 있어요.'")
-rep('<h4>데이터 백업</h4>', '''${fbUser?`<h4>계정</h4><div class="acct"><div class="grow"><b>${esc(fbUser.displayName||'')}</b><small class="meta">${esc(fbUser.email||'')}</small></div><button class="btn o sm" data-act="logout">로그아웃</button></div>`:''}
-<h4>데이터 백업</h4>''')
+rep('<!--ACCT-->', '''${fbUser?`<h4>계정</h4><div class="acct"><div class="grow"><b>${esc(fbUser.displayName||'')}</b><small class="meta">${esc(fbUser.email||'')}</small></div><button class="btn o sm" data-act="logout">로그아웃</button></div>`:''}''')
 rep(' bkLoad:async()=>{', ' logout:()=>logout(),\n bkLoad:async()=>{')
 
 # ---------- Firebase SDK ----------

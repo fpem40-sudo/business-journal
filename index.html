@@ -244,6 +244,8 @@ input[type=checkbox]:checked::after{content:"";width:7px;height:12px;border:soli
 .ib svg.i{width:16px;height:16px}.shd .ib svg.i{width:20px;height:20px}
 .row>.ib+.ib{margin-left:-6px}.hi>.ib+.ib{margin-left:-8px}
 .sheet h4{margin:24px 0 10px;font-size:15px}
+.slist{margin-top:8px;border-top:1px solid var(--line)}.srow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--ink)}.srow .grow{display:flex;flex-direction:column;gap:3px;min-width:0}.srow b{font-size:15px}.srow small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow svg{color:var(--muted);flex:none}.srow:active{background:var(--soft)}
+.sptitle{font-size:20px;margin:2px 0 12px}.sptitle+h4{margin-top:16px}
 .box{background:var(--soft);border-radius:6px;padding:12px 14px;margin:10px 0}
 .box p{margin:0 0 4px}
 .thcur{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:6px;padding:12px}
@@ -585,7 +587,7 @@ function autoRenew(){
   }
 }
 function render(){
-  needR=false;applyTheme();if(ready){autoRenew();purgeTrash();maybeGuide();bkInit()}
+  needR=false;applyTheme();if(ready){autoRenew();purgeTrash();maybeGuide();bkInit();startView()}
   document.querySelectorAll('.tabs button').forEach(b=>b.dataset.v===st.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(!ready){main.innerHTML='<p class="loading">기록을 불러오는 중이에요…</p>';return}
   main.innerHTML=V[st.view]();grow(main);
@@ -787,15 +789,19 @@ async function applyBackup(o){
   let n=0;COLS.forEach(c=>Object.values(o[c]||{}).forEach(x=>{if(x&&typeof x==='object'&&x.id){commit(c,String(x.id),x);n++}}));
   st.bk=false;toast(`기록 ${n}개를 불러왔어요.`);renderModal();render()}
 function bkBanner(){if(!bkDue())return'';const a=(S.settings||{}).lastBackup;return`<div class="bkrem"><span>${a?`마지막 백업 후 ${bkAge()}일이 지났어요.`:'아직 백업 파일이 없어요.'}</span><button class="btn sm" data-act="bkGo">백업하기</button></div>`}
+let startDone=false;
+function startView(){if(startDone)return;startDone=true;if(st.touched)return;const v=(S.settings||{}).start==='month'?'month':'today';if(st.view!==v)go(v)}
+const startSeg=()=>`<div class="seg">${[['today','오늘'],['month','달력']].map(([v,l])=>`<button data-act="startSet" data-v="${v}" aria-pressed="${((S.settings||{}).start||'today')===v}">${l}</button>`).join('')}</div>`;
 function maybeGuide(){if(st.guided)return;st.guided=true;const s=S.settings||{};if(s.guided)return;
   if(Object.keys(S.customers).length||Object.keys(S.notes).length||Object.keys(S.days).length||Object.keys(S.events).length){commit('settings','settings',{...s,guided:true});return}
   setTimeout(()=>{if(modal.hidden)openModal('guide')},300)}
 function guideHTML(){const step=(n,t,d,act,l)=>`<div class="gstep"><span class="gn">${n}</span><div class="grow"><b>${t}</b><p>${d}</p><button class="btn o sm" data-act="${act}">${l}</button></div></div>`;
   return`<div class="shd"><h2>처음 오셨군요, 반가워요</h2><button class="ib" data-act="gEnd" aria-label="닫기">${ic('x')}</button></div>
-<p class="hint">세 가지만 해 보면 바로 쓸 수 있어요. 기록은 내 계정에만 저장되고, 나만 볼 수 있어요.</p>
-${step(1,'테마 고르기','마음에 드는 색으로 앱을 꾸며요. 나중에 오른쪽 위 톱니바퀴에서 언제든 바꿀 수 있어요.','gTheme','테마 고르러 가기')}
-${step(2,'데일리 체크 시작하기','오늘 화면에서 한 일을 체크해요. 체크한 기록은 점검 화면에서 한 주, 한 달로 모아 볼 수 있어요.','gToday','오늘 화면으로')}
-${step(3,'고객 추가하기','고객과 구매 기록을 남기면 오토십 날짜와 연락할 날을 오늘 화면에서 알려 드려요.','gCust','고객 추가하러 가기')}
+<p class="hint">네 가지만 해 보면 바로 쓸 수 있어요. 기록은 내 계정에만 저장되고, 나만 볼 수 있어요.</p>
+<div class="gstep"><span class="gn">1</span><div class="grow"><b>시작 화면 고르기</b><p>앱을 열면 먼저 보일 화면이에요. 설정에서도 바꿀 수 있어요.</p>${startSeg()}</div></div>
+${step(2,'테마 고르기','마음에 드는 색으로 앱을 꾸며요. 나중에 오른쪽 위 톱니바퀴에서 언제든 바꿀 수 있어요.','gTheme','테마 고르러 가기')}
+${step(3,'데일리 체크 시작하기','오늘 화면에서 한 일을 체크해요. 체크한 기록은 점검 화면에서 한 주, 한 달로 모아 볼 수 있어요.','gToday','오늘 화면으로')}
+${step(4,'고객 추가하기','고객과 구매 기록을 남기면 오토십 날짜와 연락할 날을 오늘 화면에서 알려 드려요.','gCust','고객 추가하러 가기')}
 <button class="btn p w mt" data-act="gEnd">시작하기</button>`}
 function nextHTML(){const c=S.customers[st.nx]||{},t=todayK(),opts=[['1주 뒤',addD(t,7)],['2주 뒤',addD(t,14)],['한 달 뒤',add1M(t)]];
   return`<div class="shd"><h2>다음 연락 예정일</h2><button class="ib" data-act="nxSkip" aria-label="닫기">${ic('x')}</button></div>
@@ -834,19 +840,23 @@ const sw=t=>`<span class="swt"><i style="background:${t.bg}"></i><i style="backg
 function settingsHTML(){
   const c=cfg(),t=th(),cur=chkColor();
   const pal=[...new Set([...t.checks,...COMMON])];
-  return`<div class="shd"><h2>설정</h2><button class="ib" data-act="close" aria-label="닫기">${ic('x')}</button></div>
-<h4>전체 테마</h4><div class="thcur">${sw(t)}<div class="grow"><b>${t.name}</b><small>${t.sub}</small></div><button class="btn sm" data-act="thToggle" aria-expanded="${st.thOpen}">테마 변경 ${ic('down')}</button></div>
+  const trN=Object.keys(S.trash).length;
+  const P={
+   look:['화면 꾸미기',`<h4>전체 테마</h4><div class="thcur">${sw(t)}<div class="grow"><b>${t.name}</b><small>${t.sub}</small></div><button class="btn sm" data-act="thToggle" aria-expanded="${st.thOpen}">테마 변경 ${ic('down')}</button></div>
 ${st.thOpen?`<div class="thlist">${Object.entries(THEMES).map(([k,v])=>`<button class="thopt ${k===c.theme?'on':''}" data-act="theme" data-v="${k}">${sw(v)}<span><b>${v.name}</b><small>${v.sub}</small></span></button>`).join('')}</div>`:''}
 <h4>화면 모드</h4><div class="seg">${[['light','밝게'],['dark','어둡게'],['auto','기기 설정 따라']].map(([v,l])=>`<button data-act="mode" data-v="${v}" aria-pressed="${((S.settings||{}).mode||'light')===v}">${l}</button>`).join('')}</div>
 <h4>체크 · 완료 표시 색상</h4><p class="hint">데일리 체크와 일정 완료 표시에 쓰여요.</p>
 <div class="sws">${pal.map(h=>`<button class="swb ${h.toLowerCase()===cur.toLowerCase()?'on':''}" style="background:${h}" data-act="chk" data-v="${h}" aria-label="색상 ${h}"></button>`).join('')}</div>
 <div class="crow mt"><label class="btn colorbtn"><i style="background:${cur}"></i>직접 고르기<input type="color" id="chkPick" value="${cur}"></label>${c.chk?'<button class="btn o" data-act="chk" data-v="">테마 기본색으로</button>':''}</div>
 <div class="crow mt"><span class="hint">색상 코드</span><input type="text" id="chkHex" value="${cur}" maxlength="7" style="width:8.5em;flex:none" aria-label="색상 코드"><button class="btn" data-act="chkHex">적용</button></div>
-<h4 class="tgh">태그 그룹<button class="ib" data-act="tgAdd" aria-label="태그 그룹 추가">${ic('plus')}</button></h4>
+`],
+   start:['시작 화면',`<p class="hint">앱을 열었을 때 처음 보이는 화면이에요.</p>${startSeg()}
+`],
+   tags:['태그 그룹',`<h4 class="tgh">태그 목록<button class="ib" data-act="tgAdd" aria-label="태그 그룹 추가">${ic('plus')}</button></h4>
 ${c.tags.length?c.tags.map(g=>`<div class="tgrow"><button class="tgdot" style="background:${tagColor(g)}" data-act="tgPal" data-id="${esc(g.id)}" aria-label="${esc(g.name)} 색상 고르기" aria-expanded="${st.tgOpen===g.id}"></button><input type="text" class="tgname" id="tgn-${esc(g.id)}" data-tg="${esc(g.id)}" value="${esc(g.name)}" aria-label="태그 이름"><button class="ib" data-act="tgDel" data-id="${esc(g.id)}" aria-label="${esc(g.name)} 태그 삭제">${ic('trash')}</button></div>${st.tgOpen===g.id?`<div class="sws tgpal">${t.tags.map((h,i)=>`<button class="swb ${g.c===i?'on':''}" style="background:${h}" data-act="tgSet" data-id="${esc(g.id)}" data-v="${i}" aria-label="색상 ${i+1}"></button>`).join('')}</div>`:''}`).join(''):'<p class="hint">태그가 없어요. + 를 눌러 만들어 보세요.</p>'}
 <p class="hint">색 네모를 누르면 색을 고를 수 있고, 이름은 바로 고칠 수 있어요.</p>
-${fbUser?`<h4>계정</h4><div class="acct"><div class="grow"><b>${esc(fbUser.displayName||'')}</b><small class="meta">${esc(fbUser.email||'')}</small></div><button class="btn o sm" data-act="logout">로그아웃</button></div>`:''}
-<h4>데이터 백업</h4><p class="hint">${mode==='db'?'모든 기록은 내 구글 계정에 저장돼요. 로그아웃했다가 다시 들어와도, 다른 기기에서 열어도 그대로 있어요. 내 기록은 나만 볼 수 있어요.':'지금은 이 기기에만 저장되고 있어요. 꼭 백업해 두세요.'} 한 달에 한 번 백업 파일을 저장해 두세요. ‘파일에 저장’이나 카카오톡 나에게 보내기로 보관하면 돼요.</p>
+`],
+   backup:['데이터 백업',`<p class="hint">${mode==='db'?'모든 기록은 내 구글 계정에 저장돼요. 로그아웃했다가 다시 들어와도, 다른 기기에서 열어도 그대로 있어요. 내 기록은 나만 볼 수 있어요.':'지금은 이 기기에만 저장되고 있어요. 꼭 백업해 두세요.'} 한 달에 한 번 백업 파일을 저장해 두세요. ‘파일에 저장’이나 카카오톡 나에게 보내기로 보관하면 돼요.</p>
 <p class="hint bklast">${(S.settings||{}).lastBackup?`마지막 백업: ${longDate(dk(new Date((S.settings||{}).lastBackup)))}`:'아직 백업 파일을 저장한 적이 없어요.'}</p>
 <div class="crow"><button class="btn p" data-act="bkFile">백업 파일 저장</button><button class="btn o" data-act="bkPick">백업 파일 불러오기</button></div><input type="file" id="bkFileIn" accept=".json,application/json,text/plain" hidden>
 <div id="bkOut"></div>
@@ -854,8 +864,17 @@ ${fbUser?`<h4>계정</h4><div class="acct"><div class="grow"><b>${esc(fbUser.dis
 <div class="crow mt"><button class="btn" data-act="bkCopy">백업 복사</button><button class="btn o" data-act="bkOpen" aria-expanded="${st.bk}">백업 붙여넣기</button></div>
 ${st.bk?`<textarea rows="1" id="bkText" class="mt" placeholder="백업 내용을 붙여 넣으세요"></textarea><button class="btn p w mt" data-act="bkLoad">이 백업 불러오기</button>`:''}
 <div id="bkOut2"></div></details>
-<h4>휴지통</h4><p class="hint">지운 고객, 노트, 일정, 구매 기록, 소통 기록은 30일 동안 여기에 보관돼요.</p>
-${(()=>{const l=Object.values(S.trash).sort((a,b)=>(b.at||'').localeCompare(a.at||''));return l.length?l.map(x=>`<div class="trrow"><div class="grow"><b>${esc(x.label||KIND[x.kind])}</b><small>${KIND[x.kind]||''} · ${esc(x.at)} 삭제 · ${Math.max(0,30-Math.round((pd(todayK())-pd(x.at))/864e5))}일 뒤 사라짐</small></div><button class="btn o sm" data-act="trRestore" data-id="${esc(x.id)}">되살리기</button><button class="ib" data-act="trDel" data-id="${esc(x.id)}" aria-label="완전히 지우기">${ic('trash')}</button></div>`).join(''):'<p class="empty">비어 있어요.</p>'})()}`;
+`],
+   trash:['휴지통',`<p class="hint">지운 고객, 노트, 일정, 구매 기록, 소통 기록은 30일 동안 여기에 보관돼요.</p>
+${(()=>{const l=Object.values(S.trash).sort((a,b)=>(b.at||'').localeCompare(a.at||''));return l.length?l.map(x=>`<div class="trrow"><div class="grow"><b>${esc(x.label||KIND[x.kind])}</b><small>${KIND[x.kind]||''} · ${esc(x.at)} 삭제 · ${Math.max(0,30-Math.round((pd(todayK())-pd(x.at))/864e5))}일 뒤 사라짐</small></div><button class="btn o sm" data-act="trRestore" data-id="${esc(x.id)}">되살리기</button><button class="ib" data-act="trDel" data-id="${esc(x.id)}" aria-label="완전히 지우기">${ic('trash')}</button></div>`).join(''):'<p class="empty">비어 있어요.</p>'})()}`]};
+  const pg=st.sPage&&P[st.sPage];
+  if(pg)return`<div class="shd"><button class="back" data-act="sBack">${ic('l')} 설정</button><span class="grow"></span><button class="ib" data-act="close" aria-label="닫기">${ic('x')}</button></div><h2 class="sptitle">${pg[0]}</h2>${pg[1]}`;
+  const sv=(S.settings||{}).start==='month'?'달력':'오늘';
+  const bl=(S.settings||{}).lastBackup?`마지막 백업 ${longDate(dk(new Date((S.settings||{}).lastBackup)))}`:'아직 백업하지 않았어요';
+  const row=(k,t,d)=>`<button class="srow" data-act="sPage" data-v="${k}"><span class="grow"><b>${t}</b><small>${d}</small></span>${ic('r')}</button>`;
+  return`<div class="shd"><h2>설정</h2><button class="ib" data-act="close" aria-label="닫기">${ic('x')}</button></div>
+<div class="slist">${row('look','화면 꾸미기',`${t.name} · ${({light:'밝게',dark:'어둡게',auto:'기기 설정 따라'})[(S.settings||{}).mode||'light']}`)}${row('start','시작 화면',sv)}${row('tags','태그 그룹',c.tags.length?c.tags.map(g=>esc(g.name)).join(' · '):'태그 없음')}${row('backup','데이터 백업',bl)}${row('trash','휴지통',trN?`${trN}개 보관 중`:'비어 있어요')}</div>
+${fbUser?`<h4>계정</h4><div class="acct"><div class="grow"><b>${esc(fbUser.displayName||'')}</b><small class="meta">${esc(fbUser.email||'')}</small></div><button class="btn o sm" data-act="logout">로그아웃</button></div>`:''}`;
 }
 
 /* ---------- actions ---------- */
@@ -865,10 +884,12 @@ function toTrash(kind,data,label,cid){const id=uid();commit('trash',id,{id,kind,
 let purged=false;function purgeTrash(){if(purged)return;purged=true;const lim=addD(todayK(),-30);Object.values(S.trash).forEach(x=>{if(!x.at||x.at<lim)commit('trash',x.id,null)})}
 const saveCfg=patch=>{const s={...(S.settings||{}),...patch};commit('settings','settings',s);applyTheme();renderModal();render()};
 const A={
- nav:b=>{flushAuto();if(b.dataset.v===st.view){if(b.dataset.v==='customers'){st.cust=null;st.addCust=false;st.pform=st.mform=null}if(b.dataset.v==='notes'){st.nform=null;st.nview=null}}go(b.dataset.v)},
- settings:()=>openModal('settings'),
+ nav:b=>{st.touched=true;flushAuto();if(b.dataset.v===st.view){if(b.dataset.v==='customers'){st.cust=null;st.addCust=false;st.pform=st.mform=null}if(b.dataset.v==='notes'){st.nform=null;st.nview=null}}go(b.dataset.v)},
+ settings:()=>{st.sPage='';openModal('settings')},
+ sPage:b=>{st.sPage=b.dataset.v;renderModal(true);sheet.scrollTop=0},
+ sBack:()=>{st.sPage='';renderModal(true);sheet.scrollTop=0},
  gEnd:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});closeModal()},
- gTheme:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});st.thOpen=true;openModal('settings')},
+ gTheme:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});st.thOpen=true;st.sPage='look';openModal('settings')},
  gToday:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});closeModal();st.day=todayK();go('today')},
  gCust:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});closeModal();st.cust=null;st.addCust=true;go('customers')},
  cGo:b=>{st.cust=b.dataset.id;st.addCust=false;st.pform=st.mform=null;go('customers')},
@@ -950,6 +971,7 @@ const A={
  thToggle:()=>{st.thOpen=!st.thOpen;renderModal()},
  theme:b=>saveCfg({theme:b.dataset.v,chk:''}),
  mode:b=>saveCfg({mode:b.dataset.v}),
+ startSet:b=>{commit('settings','settings',{...(S.settings||{}),start:b.dataset.v});renderModal()},
  chk:b=>saveCfg({chk:b.dataset.v,chkTheme:cfg().theme}),
  chkHex:()=>{let h=$('#chkHex').value.trim();if(!h.startsWith('#'))h='#'+h;if(!isHex(h)){toast('#a96f4e 같은 6자리 색상 코드를 넣어 주세요.');return}saveCfg({chk:h.toLowerCase(),chkTheme:cfg().theme})},
  tgC:b=>{st.tgC=+b.dataset.v;renderModal()},
@@ -963,7 +985,7 @@ const A={
    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});bkMark();toast('백업 파일을 저장했어요.');return}catch(e){if(e&&e.name==='AbortError')return}}
    try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);bkMark();toast('백업 파일을 내려받았어요.')}
    catch(e){toast('파일로 저장하지 못했어요. 아래 ‘다른 방법’으로 복사해 주세요.')}},
- bkGo:()=>{openModal('settings');setTimeout(()=>{const h=[...modal.querySelectorAll('h4')].find(x=>x.textContent==='데이터 백업');if(h)h.scrollIntoView({block:'start'})},60)},
+ bkGo:()=>{st.sPage='backup';openModal('settings')},
  bkPick:()=>{const i=$('#bkFileIn');if(i){i.value='';i.click()}},
  bkCopy:async()=>{const data=bkData();
    let ok=false;try{await navigator.clipboard.writeText(data);ok=true}catch(e){}
@@ -1064,7 +1086,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='0c32f8dc86';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='54de2331d3';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>
