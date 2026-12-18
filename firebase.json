@@ -1,7 +1,7 @@
 {
   "hosting": [
     {
-      "site": "h-journal",
+      "site": "hjournal",
       "ignore": [
         "firebase.json",
         "**/.*",

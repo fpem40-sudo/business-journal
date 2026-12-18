@@ -2,7 +2,7 @@
 
 H그룹 사업자를 위한 개인 사업 다이어리 웹앱이에요. 구글 계정으로 로그인하면 각자의 기록이 따로 저장돼요.
 
-- 웹앱 주소: https://h-journal.web.app
+- 웹앱 주소: https://hjournal.web.app
 - 저장소: Firebase(구글) `business-journal-85728` 프로젝트, 보안 규칙은 `firestore.rules`
 
 ## 고치는 방법
