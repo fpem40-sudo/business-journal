@@ -280,6 +280,10 @@ main{max-width:1180px;padding:28px 32px}
 .nb.on,.seg>button[aria-pressed=true],.seg input:checked+span,.grid2 button[aria-pressed=true],.cp[aria-pressed=true],.cpr input:checked+span,.tgr input:checked+span,.legend button[aria-pressed=true],.cell.sel .n,.wd.sel,.btn.p:not([data-act=evNew]):not([data-act=cAddOpen]):not([data-act=nNew]){font-weight:700}
 .trrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.trrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.trrow b{font-weight:600;font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trrow .grow{min-width:0}
 .gstep{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.gstep p{margin:4px 0 8px;color:var(--muted);font-size:14px}.gn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:700}
+.okrow b{color:var(--muted)}.okmark{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:13px;white-space:nowrap}.okmark svg{width:16px;height:16px}
+.cprow{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.cprow label{flex:none;font-weight:600;font-size:14px}.cprow input{flex:1;min-width:0}
+#toast{text-align:center;word-break:keep-all;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}.okmark{min-width:44px;justify-content:center}
+.ckb{flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:4px;background:var(--card);display:grid;place-items:center;padding:0;cursor:pointer;margin-right:4px}.ckb.on{background:var(--chk);border-color:var(--chk);color:#fff}.ckb svg{width:18px;height:18px;stroke-width:3}
 </style>
 </head>
 <body>
@@ -428,7 +432,7 @@ async function boot(){
 
 /* ---------- ui helpers ---------- */
 function banner(t){const b=$('#banner');b.textContent=t;b.hidden=false}
-let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)}
+let tt;function toast(t){const e=$('#toast');e.innerHTML=t.split('\n').map(x=>`<span style="white-space:nowrap">${esc(x)}</span>`).join(' ');e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)}
 function choose(msg,opts){return new Promise(r=>{const box=$('#cfmBox');box.innerHTML=`<p class="cq">${esc(msg)}</p><div class="ccol">${opts.map(([v,l,c])=>`<button class="btn ${c||'o'} w" data-r="${esc(v)}">${esc(l)}</button>`).join('')}<button class="btn o w" data-r="">취소</button></div>`;$('#cfm').hidden=false;box.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#cfm').hidden=true;r(b.dataset.r)}})}
 function ask(msg,ok='삭제'){return new Promise(r=>{const box=$('#cfmBox');box.innerHTML=`<p class="cq">${esc(msg)}</p><div class="crow"><button class="btn o grow" data-r="0">취소</button><button class="btn p grow" data-r="1">${esc(ok)}</button></div>`;$('#cfm').hidden=false;box.querySelector('[data-r="1"]').focus();box.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#cfm').hidden=true;r(b.dataset.r==='1')}})}
 const radios=(name,opts,val,cls='seg')=>`<div class="${cls}">${opts.map(([v,l])=>`<label${cls==='chips'?' class="cpr"':''}><input type="radio" name="${name}" value="${esc(v)}" ${v===val?'checked':''}><span>${esc(l)}</span></label>`).join('')}</div>`;
@@ -522,11 +526,12 @@ ${intake.map(x=>st.ie===x.id?`<div class="ed row">${tsel('ieT',x.t)}<input type=
 function careCard(t){
   const end=addD(t,7),md=x=>`${+x.slice(5,7)}월 ${+x.slice(8)}일`,rows=[];
   Object.values(S.customers).forEach(c=>{
-    if(isDate(c.contact)&&c.contact<=t){const n=Math.round((pd(t)-pd(c.contact))/864e5);rows.push({k:'0'+c.contact,c,txt:n?`연락할 날 ${n}일 지남`:'오늘 연락할 날',done:true})}
+    if(isDate(c.contact)&&c.contact<=t){const n=Math.round((pd(t)-pd(c.contact))/864e5);rows.push({k:'0'+c.contact,c,txt:n?`연락 필요 · ${n}일 지남`:'연락 필요',done:true})}
+    else if(c.doneAt===t)rows.push({k:'2',c,txt:'연락 완료',ok:true});
     const a=cInfo(c).auto;if(a&&a>=t&&a<=end)rows.push({k:'1'+a,c,txt:a===t?'오늘 오토십 결제':`오토십 결제 ${md(a)}`});
   });
-  if(!rows.length)return'';rows.sort((a,b)=>a.k.localeCompare(b.k));
-  return`<section class="card"><h3 class="ch">챙길 고객<span class="pill r">${rows.length}명</span></h3><div class="cb">${rows.map(r=>`<div class="ev"><span class="bar" style="background:var(--acc)"></span><button class="tl" data-act="cGo" data-id="${esc(r.c.id)}"><b>${esc(r.c.name)}</b><small>${r.txt}</small></button>${r.done?`<button class="btn o sm" data-act="cDone" data-id="${esc(r.c.id)}">연락 완료</button>`:''}</div>`).join('')}</div></section>`;
+  rows.sort((a,b)=>a.k.localeCompare(b.k));const left=rows.filter(r=>!r.ok).length;
+  return`<section class="card"><h3 class="ch">챙길 고객<span class="pill r">${left}명</span></h3><div class="cb">${rows.length?rows.map(r=>`<div class="ev${r.ok?' okrow':''}"><span class="bar" style="background:${r.ok?'var(--line)':'var(--acc)'}"></span><button class="tl" data-act="cGo" data-id="${esc(r.c.id)}"><b>${esc(r.c.name)}</b><small>${r.txt}</small></button>${r.done?`<button class="ckb" data-act="cDone" data-id="${esc(r.c.id)}" aria-label="${esc(r.c.name)} 연락 완료 체크"></button>`:r.ok?`<button class="ckb on" data-act="cUndo" data-id="${esc(r.c.id)}" aria-label="${esc(r.c.name)} 연락 완료 취소">${ic('check')}</button>`:''}</div>`).join(''):'<p class="empty">오늘 챙길 고객이 없어요.</p>'}</div></section>`;
 }
 function evRow(e,k){
   const tg=tagOf(e.tag);
@@ -610,8 +615,7 @@ const infoFields=(c={},nm=true)=>`${nm?`<label class="lbl f" for="f-name">이름
 <span class="lbl f">회원 구분</span>${radios('member',[['','미선택'],...MEMBERS.map(x=>[x,x])],c.member||'')}
 <div class="noBox" ${c.member==='회원'?'':'hidden'}><label class="lbl f" for="f-no">회원번호 <small>선택</small></label><input type="text" id="f-no" name="no" value="${esc(c.no||'')}" inputmode="numeric" placeholder="회원번호"></div>
 <span class="lbl f">성별</span>${radios('gender',[['','미선택'],['f','여성'],['m','남성']],c.gender||'')}
-<span class="lbl f">문의채널</span>${radios('channel',[['','미선택'],...CHANNELS.map(x=>[x,x])],c.channel||'')}
-<label class="lbl f" for="f-contact">다음 연락일 <small>선택 · 그날 오늘 화면에 알려 드려요</small></label><input type="date" id="f-contact" name="contact" value="${esc(c.contact||'')}">`;
+<span class="lbl f">문의채널</span>${radios('channel',[['','미선택'],...CHANNELS.map(x=>[x,x])],c.channel||'')}`;
 const custForm=()=>`<section class="card"><h3 class="ch">고객 추가</h3><form class="cb" id="caForm">${infoFields(st.addId&&S.customers[st.addId]||{})}<button class="btn p w mt" type="submit">고객 저장</button></form></section>`;
 function custDetail(c){
   const i=cInfo(c),memos=(c.memos||[]).slice().sort((a,b)=>(a.date||'')<(b.date||'')?1:-1),asc=i.ps.slice().reverse();
@@ -620,7 +624,7 @@ function custDetail(c){
 <input type="text" class="cname-in" form="ciForm" name="name" value="${esc(c.name||'')}" aria-label="고객 이름 (눌러서 고치기)" required>
 ${c.no?`<p class="meta cno">회원번호 <b style="color:var(--ink)">${esc(c.no)}</b></p>`:''}
 
-<div class="stats cst"><div><small>구매 건수</small><b>${i.ps.length}건</b></div><div><small>메모</small><b>${memos.length}건</b></div><div><small>최근 구매일</small><b>${esc(i.last)||'-'}</b></div></div></div></section>
+<div class="stats cst"><div><small>구매 건수</small><b>${i.ps.length}건</b></div><div><small>소통 기록</small><b>${memos.length}건</b></div><div><small>최근 구매일</small><b>${esc(i.last)||'-'}</b></div></div></div></section>
 <div class="cols"><div><section class="card"><h3 class="ch">구매 내역<small class="cnt">${i.ps.length}건</small>${pf?'':'<button class="btn o sm r" data-act="pAdd">+ 구매 추가</button>'}</h3>
 ${pf?`<form class="cb pf" id="pForm"><b>${pe?'구매 기록 수정':'구매 기록 추가'}</b>
 <label class="lbl f" for="p-date">날짜</label><input type="date" id="p-date" name="date" value="${esc(pe?.date||todayK())}" required>
@@ -628,14 +632,15 @@ ${pf?`<form class="cb pf" id="pForm"><b>${pe?'구매 기록 수정':'구매 기�
 <span class="lbl f">구분</span>${radios('status',[['','구매'],['refund','환불'],['return','반품']],pe?.status||'')}
 <span class="lbl f">오토십</span>${radios('auto',[['','해당 없음'],['on','구독 중'],['off','해지']],pe?.autoCancel?'off':pe?.autoship?'on':'')}
 <p class="hint" id="pNext" ${pe?.autoship?'':'hidden'}>다음 오토십 <b style="color:var(--ink)">${add3M(pe?.date||todayK())}</b> (구매일 3개월 뒤)</p>
-<button class="btn p w mt" type="submit">${pe?'수정 저장':'구매 저장'}</button></form>`:''}
+<div class="crow mt"><button class="btn o grow" type="button" data-act="pCancel">취소</button><button class="btn p grow" type="submit">${pe?'수정 저장':'구매 저장'}</button></div></form>`:''}
 ${i.ps.length?i.ps.filter(p=>!(pe&&p.id===pe.id)).map(p=>`<div class="hi hv"><div class="hrow"><p class="dl grow">${longDate(p.date)}${p.auto?' · 자동 추가':''}</p><button class="ib" data-act="pEdit" data-id="${esc(p.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="pDel" data-id="${esc(p.id)}" aria-label="삭제">${ic('trash')}</button></div><div class="badges"><b>${esc(p.product)}</b>${p.autoship&&i.auto===add3M(p.date)?`<span class="bd s">다음 오토십 ${shortDate(add3M(p.date))}</span>`:''}${p.status?`<span class="bd w">${p.status==='refund'?'환불':'반품'}</span>`:''}${p.autoCancel?'<span class="bd w">오토십 해지</span>':''}</div></div>`).join(''):pf?'':'<p class="cb empty">아직 구매 기록이 없어요.</p>'}</section>
-<section class="card"><h3 class="ch">메모${mf?'':'<button class="btn o sm r" data-act="mAdd">+ 메모 추가</button>'}</h3>
-${mf?`<form class="cb pf" id="mForm"><b>${me?'메모 수정':'메모 추가'}</b>
+<section class="card"><h3 class="ch">소통 기록${mf?'':'<button class="btn o sm r" data-act="mAdd">+ 기록 추가</button>'}</h3>
+<div class="cb cprow"><label for="cContact">연락 예정일</label><input type="date" id="cContact" value="${esc(c.contact||'')}"><button class="ib" data-act="cpClear" aria-label="연락 예정일 지우기"${c.contact?'':' hidden'}>${ic('x')}</button></div>
+${mf?`<form class="cb pf" id="mForm"><b>${me?'소통 기록 수정':'소통 기록 추가'}</b>
 <label class="lbl f" for="m-date">날짜</label><input type="date" id="m-date" name="date" value="${esc(me?.date||todayK())}" required>
-<label class="lbl f" for="m-text">내용</label><textarea rows="1" id="m-text" name="text" placeholder="상담 내용, 고객 반응 등" required>${esc(me?.text||'')}</textarea>
-<button class="btn p w mt" type="submit">${me?'수정 저장':'메모 저장'}</button></form>`:''}
-${memos.length?memos.filter(x=>!(me&&x.id===me.id)).map(x=>`<div class="hi hv"><div class="hrow"><p class="dl grow">${longDate(x.date)}</p><button class="ib" data-act="mEdit" data-id="${esc(x.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="mDel" data-id="${esc(x.id)}" aria-label="삭제">${ic('trash')}</button></div><p class="pre">${esc(x.text)}</p></div>`).join(''):mf?'':'<p class="cb empty">아직 메모가 없어요.</p>'}</section>
+<label class="lbl f" for="m-text">내용</label><textarea rows="1" id="m-text" name="text" placeholder="카톡, 통화, 만남 내용과 고객 반응" required>${esc(me?.text||'')}</textarea>
+<div class="crow mt"><button class="btn o grow" type="button" data-act="mCancel">취소</button><button class="btn p grow" type="submit">${me?'수정 저장':'기록 저장'}</button></div></form>`:''}
+${memos.length?memos.filter(x=>!(me&&x.id===me.id)).map(x=>`<div class="hi hv"><div class="hrow"><p class="dl grow">${longDate(x.date)}</p><button class="ib" data-act="mEdit" data-id="${esc(x.id)}" aria-label="수정">${ic('pen')}</button><button class="ib" data-act="mDel" data-id="${esc(x.id)}" aria-label="삭제">${ic('trash')}</button></div><p class="pre">${esc(x.text)}</p></div>`).join(''):mf?'':'<p class="cb empty">아직 소통 기록이 없어요.</p>'}</section>
 </div><div><section class="card"><h3 class="ch">기본 정보</h3><form class="cb" id="ciForm">${infoFields(c,false)}<button class="btn p w mt" type="submit">기본 정보 저장</button></form></section>
 <button class="btn d w" data-act="cDel">${ic('trash')} 고객 삭제</button></div></div>`;
 }
@@ -682,10 +687,17 @@ ${step(1,'테마 고르기','마음에 드는 색으로 앱을 꾸며요. 나중
 ${step(2,'데일리 체크 시작하기','오늘 화면에서 한 일을 체크해요. 체크한 기록은 점검 화면에서 한 주, 한 달로 모아 볼 수 있어요.','gToday','오늘 화면으로')}
 ${step(3,'고객 추가하기','고객과 구매 기록을 남기면 오토십 날짜와 연락할 날을 오늘 화면에서 알려 드려요.','gCust','고객 추가하러 가기')}
 <button class="btn p w mt" data-act="gEnd">시작하기</button>`}
+function nextHTML(){const c=S.customers[st.nx]||{},t=todayK(),opts=[['1주 뒤',addD(t,7)],['2주 뒤',addD(t,14)],['한 달 뒤',add1M(t)]];
+  return`<div class="shd"><h2>다음 연락 예정일</h2><button class="ib" data-act="nxSkip" aria-label="닫기">${ic('x')}</button></div>
+<p class="hint">연락 완료를 소통 기록에 저장했어요.<br>${esc(c.name||'')} 고객에게 다음에 언제 연락할까요?</p>
+<div class="seg nxq">${opts.map(([l,d])=>`<button type="button" data-act="nxQuick" data-d="${d}">${l}</button>`).join('')}</div>
+<label class="lbl f" for="nxDate">날짜 직접 고르기</label><input type="date" id="nxDate" min="${addD(t,1)}" value="">
+<div class="crow mt"><button class="btn o grow" data-act="nxSkip">건너뛰기</button><button class="btn p grow" data-act="nxSave">저장</button></div>`}
+const add1M=k=>{const d=pd(k),m=new Date(d.getFullYear(),d.getMonth()+1,d.getDate());if(m.getDate()!==d.getDate())m.setDate(0);return`${m.getFullYear()}-${String(m.getMonth()+1).padStart(2,'0')}-${String(m.getDate()).padStart(2,'0')}`};
 function renderModal(fresh){
   const keep={};if(!fresh)sheet.querySelectorAll('input[type=text][id]').forEach(e=>keep[e.id]=e.value);
   const top=sheet.scrollTop;
-  sheet.innerHTML=st.modal==='settings'?settingsHTML():st.modal==='guide'?guideHTML():evHTML();
+  sheet.innerHTML=st.modal==='settings'?settingsHTML():st.modal==='guide'?guideHTML():st.modal==='next'?nextHTML():evHTML();
   for(const id in keep){const e=sheet.querySelector('#'+id);if(e)e.value=keep[id]}
   grow(sheet);if(!fresh)sheet.scrollTop=top;else sheet.scrollTop=0;
 }
@@ -727,13 +739,13 @@ ${c.tags.length?c.tags.map(g=>`<div class="tgrow"><button class="tgdot" style="b
 <div class="crow"><button class="btn" data-act="bkCopy">백업 복사</button><button class="btn o" data-act="bkOpen" aria-expanded="${st.bk}">백업 불러오기</button></div>
 ${st.bk?`<textarea rows="1" id="bkText" class="mt" placeholder="백업 내용을 붙여 넣으세요"></textarea><button class="btn p w mt" data-act="bkLoad">이 백업 불러오기</button>`:''}
 <div id="bkOut"></div>
-<h4>휴지통</h4><p class="hint">지운 고객, 노트, 일정, 구매 기록, 메모는 30일 동안 여기에 보관돼요.</p>
+<h4>휴지통</h4><p class="hint">지운 고객, 노트, 일정, 구매 기록, 소통 기록은 30일 동안 여기에 보관돼요.</p>
 ${(()=>{const l=Object.values(S.trash).sort((a,b)=>(b.at||'').localeCompare(a.at||''));return l.length?l.map(x=>`<div class="trrow"><div class="grow"><b>${esc(x.label||KIND[x.kind])}</b><small>${KIND[x.kind]||''} · ${esc(x.at)} 삭제 · ${Math.max(0,30-Math.round((pd(todayK())-pd(x.at))/864e5))}일 뒤 사라짐</small></div><button class="btn o sm" data-act="trRestore" data-id="${esc(x.id)}">되살리기</button><button class="ib" data-act="trDel" data-id="${esc(x.id)}" aria-label="완전히 지우기">${ic('trash')}</button></div>`).join(''):'<p class="empty">비어 있어요.</p>'})()}`;
 }
 
 /* ---------- actions ---------- */
 const getCust=()=>S.customers[st.cust]?copy(S.customers[st.cust]):null;
-const KIND={customer:'고객',note:'노트',event:'일정',purchase:'구매 기록',memo:'고객 메모'};
+const KIND={customer:'고객',note:'노트',event:'일정',purchase:'구매 기록',memo:'소통 기록'};
 function toTrash(kind,data,label,cid){const id=uid();commit('trash',id,{id,kind,at:todayK(),label:label||'',cid:cid||'',data:copy(data)})}
 let purged=false;function purgeTrash(){if(purged)return;purged=true;const lim=addD(todayK(),-30);Object.values(S.trash).forEach(x=>{if(!x.at||x.at<lim)commit('trash',x.id,null)})}
 const saveCfg=patch=>{const s={...(S.settings||{}),...patch};commit('settings','settings',s);applyTheme();renderModal();render()};
@@ -745,7 +757,12 @@ const A={
  gToday:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});closeModal();st.day=todayK();go('today')},
  gCust:()=>{commit('settings','settings',{...(S.settings||{}),guided:true});closeModal();st.cust=null;st.addCust=true;go('customers')},
  cGo:b=>{st.cust=b.dataset.id;st.addCust=false;st.pform=st.mform=null;go('customers')},
- cDone:b=>{const c=S.customers[b.dataset.id];if(!c)return;commit('customers',c.id,{...copy(c),contact:''});toast(`${c.name} 연락 완료로 표시했어요.`);render()},
+ cpClear:()=>{const c=getCust();if(!c)return;c.contact='';commit('customers',c.id,c);toast('연락 예정일을 지웠어요.');render()},
+ nxQuick:b=>{$('#nxDate').value=b.dataset.d;sheet.querySelectorAll('.nxq button').forEach(x=>x.setAttribute('aria-pressed',x===b))},
+ nxSkip:()=>closeModal(),
+ nxSave:()=>{const d=$('#nxDate').value;if(!d){toast('날짜를 고르거나 건너뛰기를 눌러 주세요.');return}const c=S.customers[st.nx];if(c)commit('customers',c.id,{...copy(c),contact:d});closeModal();toast(`다음 연락 예정일을 ${+d.slice(5,7)}월 ${+d.slice(8)}일로 정했어요.`)},
+ cUndo:b=>{const c0=S.customers[b.dataset.id];if(!c0)return;const c=copy(c0);c.contact=c.doneFrom||todayK();c.memos=(c.memos||[]).filter(m=>m.id!==c.doneMemo);c.doneAt='';c.doneFrom='';c.doneMemo='';commit('customers',c.id,c);toast('연락 완료를 취소했어요.');render()},
+ cDone:b=>{const c0=S.customers[b.dataset.id];if(!c0)return;const t=todayK(),c=copy(c0),mid=uid();c.doneFrom=c.contact;c.doneMemo=mid;c.contact='';c.doneAt=t;c.memos=(c.memos||[]).concat({id:mid,date:t,text:'연락 완료'});commit('customers',c.id,c);render();st.nx=c.id;openModal('next')},
  trRestore:b=>{const x=S.trash[b.dataset.id];if(!x)return;const d=x.data;
    if(x.kind==='customer')commit('customers',d.id,d);else if(x.kind==='note')commit('notes',d.id,d);else if(x.kind==='event')commit('events',d.id,d);
    else{const c=S.customers[x.cid]?copy(S.customers[x.cid]):null;if(!c){toast('고객이 없어서 되살릴 수 없어요. 고객을 먼저 되살려 주세요.');return}
@@ -789,19 +806,21 @@ const A={
  cClose:()=>{flushAuto();const c=getCust(),fs=['pForm','mForm','ciForm'].map(id=>$('#'+id)).filter(Boolean);
    const snaps=fs.map(f=>[{id:f.id},new FormData(f)]);for(const [f,fd] of snaps){const v=k=>String(fd.get(k)??'').trim();
      if(f.id==='pForm'&&!v('product'))continue;if(f.id==='mForm'&&!v('text'))continue;
-     if(f.id==='ciForm'){const no=v('member')==='회원'?v('no'):'';if(!v('name')||!c||(v('name')===(c.name||'')&&no===(c.no||'')&&v('member')===(c.member||'')&&v('gender')===(c.gender||'')&&v('channel')===(c.channel||'')&&v('contact')===(c.contact||'')))continue}
+     if(f.id==='ciForm'){const no=v('member')==='회원'?v('no'):'';if(!v('name')||!c||(v('name')===(c.name||'')&&no===(c.no||'')&&v('member')===(c.member||'')&&v('gender')===(c.gender||'')&&v('channel')===(c.channel||'')))continue}
      st.quiet=true;doSubmit(f,fd);st.quiet=false}
    st.cust=null;st.pform=st.mform=null;render();scrollTo(0,0)},
  cAddBack:()=>{flushAuto();const f=$('#caForm');if(f&&String(new FormData(f).get('name')||'').trim()){st.toList=true;f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));st.toList=false}else{st.addCust=false;st.addId=null;render()}},
- cDel:async()=>{const c=getCust();if(!c)return;if(!await ask(`${c.name} 고객과 구매·메모 기록을 모두 지울까요?`))return;toTrash('customer',c,c.name);commit('customers',c.id,null);st.cust=null;render()},
+ cDel:async()=>{const c=getCust();if(!c)return;if(!await ask(`${c.name} 고객과 구매·소통 기록을 모두 지울까요?`))return;toTrash('customer',c,c.name);commit('customers',c.id,null);st.cust=null;render()},
  pAdd:()=>{st.pform={id:null};render();$('#p-prod')?.focus()},
- pEdit:b=>{st.pform={id:b.dataset.id};render();$('#pForm')?.scrollIntoView({block:'center'})},
- pCancel:()=>{flushAuto();const f=$('#pForm');if(f&&String(new FormData(f).get('product')||'').trim())f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));else{st.pform=null;render()}},
+ pEdit:b=>{const c=getCust();st.pform={id:b.dataset.id,orig:copy((c?.purchases||[]).find(p=>p.id===b.dataset.id)||null)};render();$('#pForm')?.scrollIntoView({block:'center'})},
+ pCancel:()=>{clearTimeout(afT);afT=null;const pf=st.pform,c=getCust();st.pform=null;
+   if(c&&pf&&pf.id){c.purchases=(c.purchases||[]).filter(x=>x.id!==pf.id);if(pf.orig)c.purchases.push(pf.orig);commit('customers',c.id,c)}render()},
  pDel:async b=>{if(!await ask('이 구매 기록을 지울까요?'))return;const c=getCust();{const p=(c.purchases||[]).find(x=>x.id===b.dataset.id);if(p)toTrash('purchase',p,`${c.name} · ${p.product||''}`,c.id)}if(b.dataset.id.startsWith('auto-'))c.autoSkip=[...(c.autoSkip||[]),b.dataset.id];c.purchases=(c.purchases||[]).filter(p=>p.id!==b.dataset.id);commit('customers',c.id,c);render()},
  mAdd:()=>{st.mform={id:null};render();$('#m-text')?.focus()},
- mEdit:b=>{st.mform={id:b.dataset.id};render();$('#mForm')?.scrollIntoView({block:'center'})},
- mCancel:()=>{flushAuto();const f=$('#mForm');if(f&&String(new FormData(f).get('text')||'').trim())f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));else{st.mform=null;render()}},
- mDel:async b=>{if(!await ask('이 메모를 지울까요?'))return;const c=getCust();{const x=(c.memos||[]).find(y=>y.id===b.dataset.id);if(x)toTrash('memo',x,`${c.name} · ${(x.text||'').slice(0,20)}`,c.id)}c.memos=(c.memos||[]).filter(x=>x.id!==b.dataset.id);commit('customers',c.id,c);render()},
+ mEdit:b=>{const c=getCust();st.mform={id:b.dataset.id,orig:copy((c?.memos||[]).find(x=>x.id===b.dataset.id)||null)};render();$('#mForm')?.scrollIntoView({block:'center'})},
+ mCancel:()=>{clearTimeout(afT);afT=null;const mf=st.mform,c=getCust();st.mform=null;
+   if(c&&mf&&mf.id){c.memos=(c.memos||[]).filter(x=>x.id!==mf.id);if(mf.orig)c.memos.push(mf.orig);commit('customers',c.id,c)}render()},
+ mDel:async b=>{if(!await ask('이 소통 기록을 지울까요?'))return;const c=getCust();{const x=(c.memos||[]).find(y=>y.id===b.dataset.id);if(x)toTrash('memo',x,`${c.name} · ${(x.text||'').slice(0,20)}`,c.id)}c.memos=(c.memos||[]).filter(x=>x.id!==b.dataset.id);commit('customers',c.id,c);render()},
  nNew:()=>{st.nform={id:null};render();scrollTo(0,0)},
  nEdit:b=>{st.nform={id:b.dataset.id};render();scrollTo(0,0)},
  nCancel:()=>{flushAuto();const f=$('#nForm'),fd=f&&new FormData(f);if(f&&['title','see','learn','apply'].some(k=>String(fd.get(k)||'').trim()))f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));else{st.nform=null;render()}},
@@ -851,7 +870,7 @@ function autoSave(f){
   if(!f||!f.isConnected)return;const fd=new FormData(f),g=k=>String(fd.get(k)??'').trim();
   if(f.id==='caForm'||f.id==='ciForm'){const name=g('name');if(!name)return;let base;
     if(f.id==='caForm'){if(!st.addCust)return;st.addId=st.addId||uid();base=S.customers[st.addId]?copy(S.customers[st.addId]):{id:st.addId,created:Date.now(),purchases:[],memos:[]}}else base=getCust();
-    if(!base)return;commit('customers',base.id,{...base,name,no:g('member')==='회원'?g('no'):'',member:g('member'),gender:g('gender'),channel:g('channel'),contact:g('contact')})}
+    if(!base)return;commit('customers',base.id,{...base,name,no:g('member')==='회원'?g('no'):'',member:g('member'),gender:g('gender'),channel:g('channel')})}
   if(f.id==='pForm'){const c=getCust();if(!c||!st.pform||!g('product'))return;st.pform.id=st.pform.id||uid();
     const au=g('auto')==='on',dt=g('date')||todayK(),p={id:st.pform.id,date:dt,product:g('product'),status:g('status'),autoship:au,autoCancel:g('auto')==='off',next:au?add3M(dt):''};
     c.purchases=(c.purchases||[]).filter(x=>x.id!==p.id).concat(p);commit('customers',c.id,c)}
@@ -869,6 +888,7 @@ document.addEventListener('input',e=>{
   if(t.id==='nq'){st.nq=t.value;$('#nlist').innerHTML=noteList()}
 });
 document.addEventListener('change',e=>{
+  if(e.target.id==='cContact'){const c=getCust();if(c){c.contact=e.target.value||'';commit('customers',c.id,c);const x=$('[data-act=cpClear]');if(x)x.hidden=!c.contact}return}
   const t=e.target;
   if(t.dataset.chk){const d=dayDoc(st.day);t.checked?d.checks[t.dataset.chk]=true:delete d.checks[t.dataset.chk];commit('days',d.id,d);render()}
   if(t.type==='time'){const l=document.querySelector(`[data-tl="${t.id}"]`);if(l)l.innerHTML=t.value?esc(t.value):`<span class="ph">${esc(t.dataset.empty||'')}</span>`}
@@ -892,7 +912,7 @@ function doSubmit(f,fd){const g=k=>String(fd.get(k)??'').trim();
   if(f.id==='caForm'||f.id==='ciForm'){
     const name=g('name');if(!name){toast('이름을 적어 주세요.');return}
     const base=f.id==='caForm'?(st.addId&&S.customers[st.addId]?copy(S.customers[st.addId]):{id:st.addId||uid(),created:Date.now(),purchases:[],memos:[]}):getCust();if(!base)return;
-    const c={...base,name,no:g('member')==='회원'?g('no'):'',member:g('member'),gender:g('gender'),channel:g('channel'),contact:g('contact')};
+    const c={...base,name,no:g('member')==='회원'?g('no'):'',member:g('member'),gender:g('gender'),channel:g('channel')};
     commit('customers',c.id,c);
     if(f.id==='caForm'){st.addCust=false;st.addId=null;if(!st.toList)st.cust=c.id;toast('고객을 저장했어요.');render();scrollTo(0,0)}else{if(!st.quiet)toast('기본 정보를 저장했어요.');render()}
   }
@@ -900,7 +920,7 @@ function doSubmit(f,fd){const g=k=>String(fd.get(k)??'').trim();
     if(!p.product){toast('제품을 적어 주세요.');return}
     c.purchases=(c.purchases||[]).filter(x=>x.id!==p.id).concat(p);commit('customers',c.id,c);st.pform=null;render()}
   if(f.id==='mForm'){const c=getCust();if(!c)return;const x={id:st.mform.id||uid(),date:g('date')||todayK(),text:String(fd.get('text')||'').trim()};
-    if(!x.text){toast('메모 내용을 적어 주세요.');return}
+    if(!x.text){toast('내용을 적어 주세요.');return}
     c.memos=(c.memos||[]).filter(y=>y.id!==x.id).concat(x);commit('customers',c.id,c);st.mform=null;render()}
   if(f.id==='nForm'){const old=st.nform.id?S.notes[st.nform.id]:null;
     const n={...(old||{}),id:old?.id||uid(),created:old?.created||Date.now(),cat:g('cat')||'책',title:g('title'),date:g('date')||todayK(),see:String(fd.get('see')||''),learn:String(fd.get('learn')||''),apply:String(fd.get('apply')||'')};
