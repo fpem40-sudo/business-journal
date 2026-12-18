@@ -245,7 +245,7 @@ input[type=checkbox]:checked::after{content:"";width:7px;height:12px;border:soli
 .row>.ib+.ib{margin-left:-6px}.hi>.ib+.ib{margin-left:-8px}
 .sheet h4{margin:24px 0 10px;font-size:15px}
 .slist{margin-top:8px;border-top:1px solid var(--line)}.srow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 2px;border-bottom:1px solid var(--line);color:var(--ink)}.srow .grow{display:flex;flex-direction:column;gap:3px;min-width:0}.srow b{font-size:15px}.srow small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow svg{color:var(--muted);flex:none}.srow:active{background:var(--soft)}
-.ov.center{align-items:center;padding:16px}.ov.center .sheet{border-radius:14px;max-width:420px;max-height:84vh;padding-bottom:20px}
+.ov.spage{align-items:stretch;padding:0;background:var(--bg)}.ov.spage .sheet{max-width:none;max-height:none;height:100%;border-radius:0;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) max(20px,calc((100% - 640px)/2)) calc(28px + env(safe-area-inset-bottom))}.ov.spage .slist{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px}.ov.spage .srow:last-child{border-bottom:0}.ov.spage .shd{min-height:44px}
 .sptitle{font-size:20px;margin:2px 0 12px}.sptitle+h4{margin-top:16px}
 .box{background:var(--soft);border-radius:6px;padding:12px 14px;margin:10px 0}
 .box p{margin:0 0 4px}
@@ -773,7 +773,7 @@ ${n?'<button type="button" class="btn d w mt" data-act="nDel">'+ic('trash')+' �
 }
 
 /* ---------- modals ---------- */
-function openModal(kind){st.modal=kind;modal.classList.toggle('center',kind==='settings');renderModal(true);modal.hidden=false;document.body.style.overflow='hidden'}
+function openModal(kind){st.modal=kind;modal.classList.toggle('spage',kind==='settings');renderModal(true);modal.hidden=false;document.body.style.overflow='hidden'}
 function closeModal(){if(st.modal==='guide'&&!(S.settings||{}).guided)commit('settings','settings',{...(S.settings||{}),guided:true});modal.hidden=true;st.modal='';document.body.style.overflow='';render()}
 const BK_DAYS=30;
 const hasData=()=>['customers','notes','days','events'].some(c=>Object.keys(S[c]||{}).length);
@@ -869,9 +869,9 @@ ${st.bk?`<textarea rows="1" id="bkText" class="mt" placeholder="백업 내용을
    trash:['휴지통',`<p class="hint">지운 고객, 노트, 일정, 구매 기록, 소통 기록은 30일 동안 여기에 보관돼요.</p>
 ${(()=>{const l=Object.values(S.trash).sort((a,b)=>(b.at||'').localeCompare(a.at||''));return l.length?l.map(x=>`<div class="trrow"><div class="grow"><b>${esc(x.label||KIND[x.kind])}</b><small>${KIND[x.kind]||''} · ${esc(x.at)} 삭제 · ${Math.max(0,30-Math.round((pd(todayK())-pd(x.at))/864e5))}일 뒤 사라짐</small></div><button class="btn o sm" data-act="trRestore" data-id="${esc(x.id)}">되살리기</button><button class="ib" data-act="trDel" data-id="${esc(x.id)}" aria-label="완전히 지우기">${ic('trash')}</button></div>`).join(''):'<p class="empty">비어 있어요.</p>'})()}`]};
   const pg=st.sPage&&P[st.sPage];
-  if(pg)return`<div class="shd"><button class="back" data-act="sBack">${ic('l')} 설정</button><span class="grow"></span><button class="ib" data-act="close" aria-label="닫기">${ic('x')}</button></div><h2 class="sptitle">${pg[0]}</h2>${pg[1]}`;
+  if(pg)return`<div class="shd"><button class="back" data-act="sBack">${ic('l')} 설정</button></div><h2 class="sptitle">${pg[0]}</h2>${pg[1]}`;
   const row=(k,t)=>`<button class="srow" data-act="sPage" data-v="${k}"><b class="grow">${t}</b>${ic('r')}</button>`;
-  return`<div class="shd"><h2>설정</h2><button class="ib" data-act="close" aria-label="닫기">${ic('x')}</button></div>
+  return`<div class="shd"><button class="back" data-act="close">${ic('l')} 뒤로가기</button></div><h2 class="sptitle">설정</h2>
 <div class="slist">${row('look','화면 꾸미기')}${row('start','시작 화면')}${row('tags','태그 그룹')}${row('trash','휴지통')}${row('backup','데이터 백업')}</div>
 ${fbUser?`<h4>계정</h4><div class="acct"><div class="grow"><b>${esc(fbUser.displayName||'')}</b><small class="meta">${esc(fbUser.email||'')}</small></div><button class="btn o sm" data-act="logout">로그아웃</button></div>`:''}`;
 }
@@ -1085,7 +1085,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='bd90506a90';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='1b05ad395a';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>
