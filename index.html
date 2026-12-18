@@ -567,7 +567,7 @@ function activeAuto(all){
   const ok=all.filter(p=>!p.status).sort((a,b)=>(a.date||'')<(b.date||'')?1:-1),a=ok.find(p=>p.autoship);if(!a)return null;
   const rd=(a.root&&all.find(p=>p.id===a.root)?.date)||a.date;
   return all.some(p=>p.autoCancel&&!p.status&&(p.date||'')>=rd)?null:a}
-function cInfo(c){const ps=(c.purchases||[]).slice().sort((a,b)=>(a.date||'')<(b.date||'')?1:-1);const ok=ps.filter(p=>!p.status),a=activeAuto(c.purchases||[]);return{ps,last:ok.find(p=>!p.autoCancel||p.autoship)?.date||'',auto:a?add3M(a.date):null}}
+function cInfo(c){const ps=(c.purchases||[]).map((x,i)=>[x,i]).sort((a,b)=>(b[0].date||'').localeCompare(a[0].date||'')||b[1]-a[1]).map(x=>x[0]);const ok=ps.filter(p=>!p.status),a=activeAuto(c.purchases||[]);return{ps,last:ok.find(p=>!p.autoCancel||p.autoship)?.date||'',auto:a?add3M(a.date):null}}
 
 /* ---------- views ---------- */
 const V={};
@@ -705,7 +705,7 @@ const infoFields=(c={},nm=true)=>`${nm?`<label class="lbl f" for="f-name">이름
 <span class="lbl f">문의채널</span>${radios('channel',[['','미선택'],...CHANNELS.map(x=>[x,x])],c.channel||'')}`;
 const custForm=()=>`<section class="card"><h3 class="ch">고객 추가</h3><form class="cb" id="caForm">${infoFields(st.addId&&S.customers[st.addId]||{})}<button class="btn p w mt" type="submit">고객 저장</button></form></section>`;
 function custDetail(c){
-  const i=cInfo(c),memos=(c.memos||[]).slice().sort((a,b)=>(a.date||'')<(b.date||'')?1:-1),asc=i.ps.slice().reverse();
+  const i=cInfo(c),memos=(c.memos||[]).map((x,i)=>[x,i]).sort((a,b)=>(b[0].date||'').localeCompare(a[0].date||'')||b[1]-a[1]).map(x=>x[0]),asc=i.ps.slice().reverse();
   const pf=st.pform,mf=st.mform,pe=pf&&pf.id?(c.purchases||[]).find(p=>p.id===pf.id):null,me=mf&&mf.id?(c.memos||[]).find(x=>x.id===mf.id):null;
   return`<button type="button" class="back" data-act="cClose">${ic('l')} 뒤로가기</button><section class="card"><h3 class="ch">고객 상세</h3><div class="cb">
 <input type="text" class="cname-in" form="ciForm" name="name" value="${esc(c.name||'')}" aria-label="고객 이름 (눌러서 고치기)" required>
@@ -1064,7 +1064,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='3cde82b460';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='0c32f8dc86';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>
