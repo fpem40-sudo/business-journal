@@ -11,7 +11,7 @@
       ],
       "headers": [
         {
-          "source": "**/*.@(html|js|webmanifest)",
+          "source": "**/*.@(html|js|webmanifest|json)",
           "headers": [
             {
               "key": "Cache-Control",
@@ -33,7 +33,7 @@
       ],
       "headers": [
         {
-          "source": "**/*.@(html|js|webmanifest)",
+          "source": "**/*.@(html|js|webmanifest|json)",
           "headers": [
             {
               "key": "Cache-Control",

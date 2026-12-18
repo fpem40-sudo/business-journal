@@ -151,10 +151,23 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 }
 </script>''')
 
+# ---------- 새 버전 알림 ----------
+import hashlib
+VER = hashlib.sha1(s.encode('utf-8')).hexdigest()[:10]
+rep('</style>\n</head>', '''#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;background:var(--ink);color:var(--card);border:0;border-radius:999px;padding:12px 20px;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+#upd[hidden]{display:none}
+</style>
+</head>''')
+rep('<div id="toast"', '<button id="upd" hidden onclick="location.reload()">새 버전이 있어요 · 눌러서 새로고침</button>\n<div id="toast"')
+rep("navigator.serviceWorker.register('sw.js').catch(()=>{});", f"""navigator.serviceWorker.register('sw.js').catch(()=>{{}});
+if(location.protocol==='https:'){{const BJ_VER='{VER}';const chk=()=>fetch('version.json?t='+Date.now(),{{cache:'no-store'}}).then(r=>r.json()).then(o=>{{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}}).catch(()=>{{}});
+setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{{if(!document.hidden)chk()}})}}""")
+
 assert 'claude' not in s.lower(), [m.start() for m in re.finditer('claude', s, re.I)][:5]
 
 DIST.mkdir(exist_ok=True)
 (DIST / 'index.html').write_text(s, encoding='utf-8')
+(DIST / 'version.json').write_text('{"v":"%s"}\n' % VER, encoding='utf-8')
 for f in (HERE / 'static').iterdir():
     if f.is_dir():
         shutil.copytree(f, DIST / f.name, dirs_exist_ok=True)
