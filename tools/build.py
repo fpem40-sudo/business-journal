@@ -49,6 +49,9 @@ rep('</style>\n</head>', '''#login{position:fixed;inset:0;z-index:60;background:
 .lgerr[hidden]{display:none}
 .acct{display:flex;align-items:center;gap:10px}
 .acct b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acctl{margin:18px 2px 6px;font-size:13px;color:var(--muted)}
+.acctc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.acctc .grow{min-width:0}.acctc small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>''')
 
@@ -134,7 +137,7 @@ rep("banner('Claude 계정 저장소에 연결하지 못해서, 지금은 이 �
 # 설정: 백업 안내 + 계정
 rep("'모든 기록은 Claude 계정에 저장돼요. 로그아웃했다가 다시 들어와도, 다른 기기에서 열어도 그대로 있어요.'",
     "'모든 기록은 내 구글 계정에 저장돼요. 로그아웃했다가 다시 들어와도, 다른 기기에서 열어도 그대로 있어요. 내 기록은 나만 볼 수 있어요.'")
-rep('<!--ACCT-->', '''${fbUser?`<h4>계정</h4><div class="acct"><div class="grow"><b>${esc(fbUser.displayName||'')}</b><small class="meta">${esc(fbUser.email||'')}</small></div><button class="btn o sm" data-act="logout">로그아웃</button></div>`:''}''')
+rep('<!--ACCT-->', '''${fbUser?`<p class="acctl">로그인된 계정</p><div class="acct acctc"><div class="grow"><b>${esc(fbUser.displayName||'')}</b><small class="meta">${esc(fbUser.email||'')}</small></div><button class="btn o sm" data-act="logout">로그아웃</button></div>`:''}''')
 rep(' bkLoad:async()=>{', ' logout:()=>logout(),\n bkLoad:async()=>{')
 
 # ---------- Firebase SDK ----------
