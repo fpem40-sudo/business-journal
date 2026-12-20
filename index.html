@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="H Journal">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareL-v2.woff2) format('woff2');font-weight:300;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareR-v2.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareB-v2.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareEB-v2.woff2) format('woff2');font-weight:800;font-display:swap}.chedit{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--acct);padding:4px 2px 4px 6px;min-height:32px}.chedit svg{width:15px;height:15px}.ch .pill.r+.chedit{margin-left:4px}
-.ithint{margin:0 0 8px}.itrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line)}.ithd{flex:none;width:36px;height:40px;display:grid;place-items:center;color:var(--muted);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.ithd svg{width:20px;height:20px}.itrow.drag{background:var(--soft);border-radius:8px;outline:1.5px solid var(--acc);position:relative;z-index:2}.itin{flex:1;min-width:0}.itbtns .btn{flex:1}
+.ithint{margin:0 0 8px}.itrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line)}.ithd{flex:none;width:36px;height:40px;display:grid;place-items:center;color:var(--muted);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.ithd svg{width:20px;height:20px}.itrow{transition:transform .15s ease}.itrow.drag{transform:scale(1.04);position:relative;z-index:2;border-top-color:transparent}.itrow.drag+.itrow{border-top-color:transparent}.itin{flex:1;min-width:0}.itbtns .btn{flex:1}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
 <style>
@@ -1119,7 +1119,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='3953f25313';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='d21cca5e76';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>
