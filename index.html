@@ -17,6 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareL-v2.woff2) format('woff2');font-weight:300;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareR-v2.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareB-v2.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareEB-v2.woff2) format('woff2');font-weight:800;font-display:swap}.ch .chedit{margin:-4px 0}
 .ithint{margin:0 0 8px}.itrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line)}.ithd{flex:none;width:36px;height:40px;display:grid;place-items:center;color:var(--muted);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.ithd svg{width:20px;height:20px}.itrow{transition:transform .15s ease}.itrow.drag{transform:scale(1.04);position:relative;z-index:2;border-top-color:transparent}.itrow.drag+.itrow{border-top-color:transparent}.itin{flex:1;min-width:0}.itbtns .btn{flex:1}
+@media(max-width:699px){body.kb .tabs{display:none}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
 <style>
@@ -617,6 +618,10 @@ document.addEventListener('pointermove',e=>{if(!itDrag||e.pointerId!==itDrag.id)
 function itDrop(e){if(!itDrag||e.pointerId!==itDrag.id)return;const{row,box}=itDrag;clearInterval(itDrag.sc);itDrag=null;row.classList.remove('drag');
   const order=[...box.querySelectorAll('.itrow')].map(r=>+r.dataset.ii);st.itDraft=order.map(i=>st.itDraft[i]);render()}
 document.addEventListener('pointerup',itDrop);document.addEventListener('pointercancel',itDrop);
+const isTypeField=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|color|file|range)$/.test(el.type)));
+let kbT=0;
+document.addEventListener('focusin',e=>{if(isTypeField(e.target)&&matchMedia('(pointer:coarse)').matches){clearTimeout(kbT);document.body.classList.add('kb')}});
+document.addEventListener('focusout',()=>{clearTimeout(kbT);kbT=setTimeout(()=>{if(!isTypeField(document.activeElement))document.body.classList.remove('kb')},120)});
 function render(){
   needR=false;applyTheme();if(ready){autoRenew();purgeTrash();maybeGuide();bkInit();startView()}
   document.querySelectorAll('.tabs button').forEach(b=>b.dataset.v===st.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -1119,7 +1124,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='fefa927573';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='a5e6ecdafb';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>
