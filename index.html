@@ -15,7 +15,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="H Journal">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<style>@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareL-v2.woff2) format('woff2');font-weight:300;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareR-v2.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareB-v2.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareEB-v2.woff2) format('woff2');font-weight:800;font-display:swap}.chedit{display:inline-grid;place-items:center;width:32px;height:32px;margin:-6px 0 -6px -4px;color:var(--muted);border-radius:6px}.chedit:active{background:var(--accs)}.chedit svg{width:16px;height:16px}
+<style>@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareL-v2.woff2) format('woff2');font-weight:300;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareR-v2.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareB-v2.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'나눔스퀘어';src:url(fonts/NanumSquareEB-v2.woff2) format('woff2');font-weight:800;font-display:swap}.ch .chedit{margin:-4px 0}
 .ithint{margin:0 0 8px}.itrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line)}.ithd{flex:none;width:36px;height:40px;display:grid;place-items:center;color:var(--muted);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.ithd svg{width:20px;height:20px}.itrow{transition:transform .15s ease}.itrow.drag{transform:scale(1.04);position:relative;z-index:2;border-top-color:transparent}.itrow.drag+.itrow{border-top-color:transparent}.itin{flex:1;min-width:0}.itbtns .btn{flex:1}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
@@ -633,7 +633,7 @@ V.today=()=>{
   return`<div class="dnav"><button class="nb" data-act="dayMove" data-n="-1" aria-label="이전 날">${ic('l')}</button>
 <div><small${k===t?'':' style="visibility:hidden"'}>오늘</small><span class="dt sm"><button data-act="dayToday">${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일</button><span class="pick">${ic('down')}<input type="date" id="dayPick" value="${k}" aria-label="날짜 고르기"></span></span><small>${k===t?'날짜를 누르거나 좌우로 이동':'날짜를 누르면 오늘로 이동'}</small></div>
 <button class="nb" data-act="dayMove" data-n="1" aria-label="다음 날">${ic('r')}</button></div>
-${k===t?bkBanner():''}<div class="cols"><div>${k===t?careCard(t):''}<section class="card"><h3 class="ch">데일리 체크${st.itDraft?'':`<button class="chedit" data-act="itEdit" aria-label="체크 항목 수정">${ic('pen')}</button><span class="pill r">${pct}%</span>`}</h3><div class="cb dl">${st.itDraft?itemEditor():`<div class="prog">${ring(n,tot)}<div class="msg">${msg}</div></div>
+${k===t?bkBanner():''}<div class="cols"><div>${k===t?careCard(t):''}<section class="card"><h3 class="ch">데일리 체크${st.itDraft?'':`<button class="ib chedit" data-act="itEdit" aria-label="체크 항목 수정">${ic('pen')}</button><span class="pill r">${pct}%</span>`}</h3><div class="cb dl">${st.itDraft?itemEditor():`<div class="prog">${ring(n,tot)}<div class="msg">${msg}</div></div>
 ${cfg().items.map(i=>`<label class="chk"><input type="checkbox" data-chk="${esc(i.id)}" ${day.checks?.[i.id]?'checked':''}><span>${esc(i.label)}</span></label>`).join('')}`}</div></section>
 </div><div><section class="card"><h3 class="ch">일정</h3><div class="cb">${evs.length?evs.map(e=>evRow(e,k)).join(''):'<p class="empty">일정이 아직 없어요.</p>'}<button class="btn w mt" data-act="evNew" data-d="${k}">${ic('plus')} 일정 추가</button></div></section>
 <section class="card"><h3 class="ch">몸상태</h3><div class="cb"><textarea rows="1" class="s" data-f="days|${k}|body" placeholder="컨디션, 수면, 운동 후 느낌">${esc(day.body||'')}</textarea></div></section>
@@ -1119,7 +1119,7 @@ main.addEventListener('touchend',e=>{if(st.view!=='today'||e.target.closest('inp
 
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(location.protocol==='https:'){const BJ_VER='7e954154cb';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
+if(location.protocol==='https:'){const BJ_VER='fefa927573';const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(o=>{if(o&&o.v&&o.v!==BJ_VER)document.getElementById('upd').hidden=false}).catch(()=>{});
 setTimeout(chk,5000);setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 }
 </script>
